@@ -77,12 +77,12 @@ nav .links a:hover{background:var(--y-soft)}
 .stick{position:absolute;margin:0;background:#fff;padding:8px 8px 10px;border-radius:16px;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
 .stick img{border-radius:9px;width:100%;aspect-ratio:4/3;object-fit:cover}
 .stick figcaption{font-family:var(--round);font-size:15px;line-height:1.3;padding:8px 4px 0;text-align:center}
-.stick.a{width:54%;left:0;top:0;transform:rotate(-5deg)}
-.stick.b{width:44%;right:0;top:7%;transform:rotate(4deg)}
-.stick.b img{aspect-ratio:1/1;object-position:50% 30%}
-.stick.c{width:44%;left:5%;top:47%;transform:rotate(2.5deg)}
-.stick.c img{aspect-ratio:1/1;object-position:50% 62%}
-.bot{position:absolute;right:0;bottom:0;width:48%;cursor:pointer;border:0;background:none;padding:0}
+.stick video{border-radius:9px;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--sky-soft)}
+.stick.a{width:68%;left:0;top:8%;transform:rotate(-3deg);z-index:2}
+.stick.b{width:40%;right:1%;top:47%;transform:rotate(4deg)}
+.stick.b img{aspect-ratio:1/1;object-position:50% 40%}
+.stick.c{width:50%;left:3%;top:57%;transform:rotate(-2deg)}
+.bot{position:absolute;right:-1%;top:0;width:33%;z-index:3;cursor:pointer;border:0;background:none;padding:0}
 .bot svg{width:100%;height:auto;overflow:visible}
 .bot .fore{transform-box:view-box;transform-origin:120px 106px}
 .bot.wave .fore{animation:wave 1.5s ease-in-out}
@@ -175,10 +175,11 @@ nav .links a:hover{background:var(--y-soft)}
 .wall-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;margin:clamp(44px,6vw,64px) 0 20px}
 .wall-h h3{font-size:clamp(24px,2.8vw,30px)}
 .wall-h p{color:var(--mute);margin:0;font-size:15px}
-.wall{columns:4 220px;column-gap:16px}
-.wall .ph{break-inside:avoid;margin-bottom:18px}
-.wall .ph img,.wall .ph video{aspect-ratio:auto}
-.wall .vid::after{content:"";position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;background:var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M12 9.5v11l9-5.5z' fill='%2322304c'/%3E%3C/svg%3E") center/100% no-repeat;border:2px solid var(--ink)}
+.wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}
+.wall .col{display:flex;flex-direction:column;gap:18px}
+.wall .ph img,.wall .ph video{aspect-ratio:auto;height:auto}
+.vid::after{content:"";position:absolute;right:10px;top:10px;width:32px;height:32px;border-radius:50%;border:2px solid var(--ink);background:var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 13h4l5-4v14l-5-4H9z' fill='%2322304c'/%3E%3Cpath d='M21 12.5c1.4 1 2.2 2.2 2.2 3.5s-.8 2.5-2.2 3.5' fill='none' stroke='%2322304c' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat;pointer-events:none}
+.vid:not(.snd)::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 13V9h4M23 13V9h-4M9 19v4h4M23 19v4h-4' fill='none' stroke='%2322304c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 
 /* 下一站 */
 #next{background:var(--y);border-block:2px solid var(--ink)}
@@ -210,8 +211,10 @@ dialog::backdrop{background:rgba(26,35,58,.9)}
 
 @media(max-width:960px){
   .hero .wrap,.two{grid-template-columns:minmax(0,1fr)}
-  .stage{max-width:460px}
-  .badges{max-width:none}
+  .hero .wrap{gap:0}
+  .hero .intro{display:contents}
+  .stage{max-width:520px;order:1;margin:30px 0 28px}
+  .badges{max-width:none;order:2;margin-top:0}
 }
 @media(max-width:760px){
   .pass{grid-template-columns:minmax(0,1fr)}
@@ -234,14 +237,20 @@ dialog::backdrop{background:rgba(26,35,58,.9)}
   .path .c{grid-column:2}
 }
 @media(max-width:560px){
+  .stage{aspect-ratio:10/10.5}
+  .stick.a{width:80%;top:6%}
+  .bot{width:27%;top:0;right:-2%}
+  .stick.b{width:42%;top:50%}
+  .stick.c{width:50%;top:56%;left:1%}
   .badges{gap:10px}
   .badge{padding:10px 12px 11px;box-shadow:3px 3px 0 var(--ink)}
   .badge span{font-size:13px}
   .stick figcaption{font-size:13px}
   .card .th img{height:150px}
   .shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .wall{columns:2;column-gap:12px}
-  .wall .ph{margin-bottom:12px}
+  .wall{display:block;columns:2;column-gap:12px}
+  .wall .col{display:contents}
+  .wall .ph{break-inside:avoid;margin-bottom:12px}
   .ph figcaption{font-size:13px;margin-top:5px}
   .ph img,.ph video{border-radius:10px}
   .out li{grid-template-columns:minmax(0,1fr);gap:6px}
@@ -267,7 +276,7 @@ dialog::backdrop{background:rgba(26,35,58,.9)}
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
-  <div>
+  <div class="intro">
     <p class="hi">嗨，我是</p>
     <h1>夏子晴</h1>
     <div class="en">Tzu-Ching Hsia</div>
@@ -281,9 +290,9 @@ dialog::backdrop{background:rgba(26,35,58,.9)}
     </div>
   </div>
   <div class="stage">
-    <figure class="stick a"><button class="zm" data-zoom="../img/cnc-siemens.jpg" data-cap="原本的 Fanuc 機台故障後，一個月內從零學會西門子控制器，實驗數據全部重做"><img src="../img/cnc-siemens.jpg" alt="在西門子控制器前用筆電調整參數"></button><figcaption>從零學會西門子控制器</figcaption></figure>
-    <figure class="stick b"><button class="zm" data-zoom="../img/robot-pendant.jpg" data-cap="FANUC 機械手臂課程：以教導盒操作手臂（2025.07）"><img src="../img/robot-pendant.jpg" alt="操作 FANUC 機械手臂教導盒"></button><figcaption>操作機械手臂</figcaption></figure>
-    <figure class="stick c"><button class="zm" data-zoom="../img/iena-gold-stage.jpg" data-cap="iENA 2026 德國紐倫堡國際發明展：金牌頒獎"><img src="../img/iena-gold-stage.jpg" alt="iENA 2026 金牌頒獎台上"></button><figcaption>iENA 2026 金牌</figcaption></figure>
+    <figure class="stick a"><button class="zm vid snd" data-video="../video/arm-pendant.mp4" data-cap="自動化產線三期（2025.08）：用教導盒操作機械手臂"><video src="../video/arm-pendant.mp4" poster="../video/arm-pendant.jpg" muted loop playsinline preload="auto" aria-label="我用教導盒操作機械手臂"></video></button><figcaption>我在操作機械手臂，點開有聲音</figcaption></figure>
+    <figure class="stick b"><button class="zm" data-zoom="../img/iena-gold-stage.jpg" data-cap="iENA 2026 德國紐倫堡國際發明展：金牌頒獎"><img src="../img/iena-gold-stage.jpg" alt="iENA 2026 金牌頒獎台上"></button><figcaption>iENA 2026 金牌</figcaption></figure>
+    <figure class="stick c"><button class="zm" data-zoom="../img/cnc-siemens.jpg" data-cap="原本的 Fanuc 機台故障後，一個月內從零學會西門子控制器，實驗數據全部重做"><img src="../img/cnc-siemens.jpg" alt="在西門子控制器前用筆電調整參數"></button><figcaption>從零學會西門子控制器</figcaption></figure>
     <button class="bot" id="bot" aria-label="跟小手臂打招呼">
       <svg viewBox="0 0 260 260" aria-hidden="true">
         <rect x="38" y="226" width="164" height="26" rx="13" fill="#ffc53d" stroke="#22304c" stroke-width="5"/>
@@ -316,7 +325,7 @@ dialog::backdrop{background:rgba(26,35,58,.9)}
   <div class="head"><h2>30 秒速覽</h2></div>
   <div class="pass">
     <div class="side">
-      <button class="zm" data-zoom="../img/profile.jpg" data-cap="iENA 2026 展位前"><img src="../img/profile.jpg" alt="夏子晴在 iENA 2026 展位前"></button>
+      <button class="zm" data-zoom="../img/profile.jpg" data-cap="iENA 2026 展位前"><img src="../img/profile.jpg" alt="夏子晴在 iENA 2026 展位前" loading="lazy" decoding="async"></button>
       <div><div class="nm">夏子晴</div><div class="dept">國立勤益科技大學<br>智慧自動化工程系</div></div>
     </div>
     <div class="facts">
@@ -353,15 +362,15 @@ dialog::backdrop{background:rgba(26,35,58,.9)}
   <div class="head"><h2>獲獎紀錄</h2><p>點任一張圖可以放大看獎狀與現場照片。</p></div>
   <div class="chips" role="group" aria-label="依層級篩選"><button data-f="all" aria-pressed="true">全部</button><button data-f="int" aria-pressed="false">國際</button><button data-f="nat" aria-pressed="false">全國</button><button data-f="sch" aria-pressed="false">校內與服務</button></div>
   <div class="aw">
-    <article class="card" data-lv="int"><div class="th"><button class="zm" data-zoom="../img/cert-iena-gold.jpg" data-cap="iENA 2026 金牌獎狀（Certificate of Honour）"><img src="../img/cert-iena-gold.jpg" alt="iENA 2026 金牌獎狀"></button><button class="zm photo" data-zoom="../img/iena-gold-stage.jpg" data-cap="iENA 2026 金牌頒獎"><img src="../img/iena-gold-stage.jpg" alt="金牌頒獎照" style="object-position:50% 60%"></button></div><div class="bd"><span class="lv"><svg aria-hidden="true"><use href="#medal"/></svg>國際金牌</span><h3>iENA 2026 德國紐倫堡國際發明展</h3><div class="meta">Goldmedaille，大學組發明類<br>2026.10.31–11.02　Nuremberg Messe</div><div class="work">銑削轉速參數優化系統<br>Milling Speed Parameter Optimization System</div></div></article>
-    <article class="card" data-lv="int"><div class="th"><button class="zm" data-zoom="../img/cert-innopa.jpg" data-cap="INNOPA 特別獎獎狀"><img src="../img/cert-innopa.jpg" alt="INNOPA 特別獎獎狀"></button><button class="zm photo" data-zoom="../img/iena-special-stage.jpg" data-cap="iENA 2026 INNOPA 特別獎頒獎"><img src="../img/iena-special-stage.jpg" alt="特別獎頒獎照" style="object-position:50% 60%"></button></div><div class="bd"><span class="lv"><svg aria-hidden="true"><use href="#medal"/></svg>國際特別獎</span><h3>INNOPA 特別獎</h3><div class="meta">印尼發明與創新推廣協會，於 iENA 2026 頒發<br>2026.11</div><div class="work">銑削轉速參數優化系統</div></div></article>
-    <article class="card" data-lv="nat"><div class="th"><button class="zm" data-zoom="../img/cert-tie.jpg" data-cap="TIE 2026 發明競賽銅牌獎狀"><img src="../img/cert-tie.jpg" alt="TIE 銅牌獎狀"></button><button class="zm photo" data-zoom="../img/tie-stage.jpg" data-cap="TIE 2026 頒獎典禮"><img src="../img/tie-stage.jpg" alt="TIE 頒獎典禮"></button></div><div class="bd"><span class="lv">全國銅牌</span><h3>2026 台灣創新技術博覽會發明競賽</h3><div class="meta">Taiwan Innotech Expo，2026.09.19 臺北</div><div class="work">銑削轉速參數優化系統（發明專利申請中）</div></div></article>
-    <article class="card" data-lv="nat"><div class="th"><button class="zm" data-zoom="../img/cert-tspe.jpg" data-cap="114 年 TSPE 精密工程專題與論文獎　金獎"><img src="../img/cert-tspe.jpg" alt="TSPE 金獎獎狀"></button></div><div class="bd"><span class="lv"><svg aria-hidden="true"><use href="#medal"/></svg>全國金獎</span><h3>114 年 TSPE 精密工程專題與論文獎</h3><div class="meta">大專專題組，台灣精密工程學會、東台集團、國立臺灣海洋大學工學院共同舉辦，2025</div><div class="work">基於 AI 智慧判斷與多目標優化的高效節能型切削進給控制系統</div></div></article>
-    <article class="card" data-lv="nat"><div class="th"><button class="zm" data-zoom="../img/cert-vocational.jpg" data-cap="教育部 2026 全國技專校院學生實務專題製作競賽暨成果展　入圍證明書"><img src="../img/cert-vocational.jpg" alt="技專實務專題入圍證明"></button><button class="zm photo" data-zoom="../img/vocational-demo.jpg" data-cap="技專實務專題成果展現場解說"><img src="../img/vocational-demo.jpg" alt="成果展現場解說"></button></div><div class="bd"><span class="lv">全國入圍</span><h3>教育部 2026 全國技專校院學生實務專題製作競賽暨成果展</h3><div class="meta">機械與動力機械群，2026.05.15</div><div class="work">AI 智慧切削節能與品質優化系統</div></div></article>
-    <article class="card" data-lv="nat"><div class="th"><button class="zm" data-zoom="../img/cert-moe.jpg" data-cap="教育部獎狀：2026 奮發向上優秀學生獎"><img src="../img/cert-moe.jpg" alt="教育部奮發向上優秀學生獎獎狀"></button></div><div class="bd"><span class="lv">全國表揚</span><h3>教育部 2026 奮發向上優秀學生獎</h3><div class="meta">教育部，2026.05.21</div><div class="work">獎狀評語：奮發上進、服務奉獻、出類拔萃</div></div></article>
-    <article class="card" data-lv="sch"><div class="th"><button class="zm" data-zoom="../img/cert-school-rep.jpg" data-cap="2026 國際發明展校代表甄選第一名獎狀"><img src="../img/cert-school-rep.jpg" alt="校代表甄選第一名獎狀"></button><button class="zm" data-zoom="../img/news-school.jpg" data-cap="學校官網報導：2026 德國紐倫堡第 78 屆國際發明展"><img src="../img/news-school.jpg" alt="學校官網報導截圖"></button></div><div class="bd"><span class="lv">校內第一名</span><h3>2026 國際發明展校代表甄選</h3><div class="meta">國立勤益科技大學，2026.05.14</div><div class="work">銑削轉速參數優化系統</div></div></article>
-    <article class="card" data-lv="sch"><div class="th"><button class="zm" data-zoom="../img/cert-rank-1131.jpg" data-cap="113 學年度第 1 學期　全班第一、系排第一"><img src="../img/cert-rank-1131.jpg" alt="113-1 系排第一獎狀"></button><button class="zm" data-zoom="../img/cert-rank-1132.jpg" data-cap="113 學年度第 2 學期　全班第一、系排第一"><img src="../img/cert-rank-1132.jpg" alt="113-2 系排第一獎狀"></button><button class="zm" data-zoom="../img/cert-rank-1141.jpg" data-cap="114 學年度第 1 學期　全班第一、系排第一"><img src="../img/cert-rank-1141.jpg" alt="114-1 系排第一獎狀"></button></div><div class="bd"><span class="lv">校內學業</span><h3>連續三學期全班第一、系排第一</h3><div class="meta">智慧自動化工程系，113-1、113-2、114-1</div></div></article>
-    <article class="card" data-lv="sch"><div class="th"><button class="zm" data-zoom="../img/cert-buddy.jpg" data-cap="數位學伴獎狀：113 年數位學伴計畫大學伴，認真盡責、表現優異"><img src="../img/cert-buddy.jpg" alt="數位學伴獎狀"></button></div><div class="bd"><span class="lv">服務</span><h3>教育部 113 年數位學伴計畫　優秀大學伴</h3><div class="meta">國立勤益科技大學，2024.12</div></div></article>
+    <article class="card" data-lv="int"><div class="th"><button class="zm" data-zoom="../img/cert-iena-gold.jpg" data-cap="iENA 2026 金牌獎狀（Certificate of Honour）"><img src="../img/cert-iena-gold.jpg" alt="iENA 2026 金牌獎狀" loading="lazy" decoding="async"></button><button class="zm photo" data-zoom="../img/iena-gold-stage.jpg" data-cap="iENA 2026 金牌頒獎"><img src="../img/iena-gold-stage.jpg" alt="金牌頒獎照" style="object-position:50% 60%" loading="lazy" decoding="async"></button></div><div class="bd"><span class="lv"><svg aria-hidden="true"><use href="#medal"/></svg>國際金牌</span><h3>iENA 2026 德國紐倫堡國際發明展</h3><div class="meta">Goldmedaille，大學組發明類<br>2026.10.31–11.02　Nuremberg Messe</div><div class="work">銑削轉速參數優化系統<br>Milling Speed Parameter Optimization System</div></div></article>
+    <article class="card" data-lv="int"><div class="th"><button class="zm" data-zoom="../img/cert-innopa.jpg" data-cap="INNOPA 特別獎獎狀"><img src="../img/cert-innopa.jpg" alt="INNOPA 特別獎獎狀" loading="lazy" decoding="async"></button><button class="zm photo" data-zoom="../img/iena-special-stage.jpg" data-cap="iENA 2026 INNOPA 特別獎頒獎"><img src="../img/iena-special-stage.jpg" alt="特別獎頒獎照" style="object-position:50% 60%" loading="lazy" decoding="async"></button></div><div class="bd"><span class="lv"><svg aria-hidden="true"><use href="#medal"/></svg>國際特別獎</span><h3>INNOPA 特別獎</h3><div class="meta">印尼發明與創新推廣協會，於 iENA 2026 頒發<br>2026.11</div><div class="work">銑削轉速參數優化系統</div></div></article>
+    <article class="card" data-lv="nat"><div class="th"><button class="zm" data-zoom="../img/cert-tie.jpg" data-cap="TIE 2026 發明競賽銅牌獎狀"><img src="../img/cert-tie.jpg" alt="TIE 銅牌獎狀" loading="lazy" decoding="async"></button><button class="zm photo" data-zoom="../img/tie-stage.jpg" data-cap="TIE 2026 頒獎典禮"><img src="../img/tie-stage.jpg" alt="TIE 頒獎典禮" loading="lazy" decoding="async"></button></div><div class="bd"><span class="lv">全國銅牌</span><h3>2026 台灣創新技術博覽會發明競賽</h3><div class="meta">Taiwan Innotech Expo，2026.09.19 臺北</div><div class="work">銑削轉速參數優化系統（發明專利申請中）</div></div></article>
+    <article class="card" data-lv="nat"><div class="th"><button class="zm" data-zoom="../img/cert-tspe.jpg" data-cap="114 年 TSPE 精密工程專題與論文獎　金獎"><img src="../img/cert-tspe.jpg" alt="TSPE 金獎獎狀" loading="lazy" decoding="async"></button></div><div class="bd"><span class="lv"><svg aria-hidden="true"><use href="#medal"/></svg>全國金獎</span><h3>114 年 TSPE 精密工程專題與論文獎</h3><div class="meta">大專專題組，台灣精密工程學會、東台集團、國立臺灣海洋大學工學院共同舉辦，2025</div><div class="work">基於 AI 智慧判斷與多目標優化的高效節能型切削進給控制系統</div></div></article>
+    <article class="card" data-lv="nat"><div class="th"><button class="zm" data-zoom="../img/cert-vocational.jpg" data-cap="教育部 2026 全國技專校院學生實務專題製作競賽暨成果展　入圍證明書"><img src="../img/cert-vocational.jpg" alt="技專實務專題入圍證明" loading="lazy" decoding="async"></button><button class="zm photo" data-zoom="../img/vocational-demo.jpg" data-cap="技專實務專題成果展現場解說"><img src="../img/vocational-demo.jpg" alt="成果展現場解說" loading="lazy" decoding="async"></button></div><div class="bd"><span class="lv">全國入圍</span><h3>教育部 2026 全國技專校院學生實務專題製作競賽暨成果展</h3><div class="meta">機械與動力機械群，2026.05.15</div><div class="work">AI 智慧切削節能與品質優化系統</div></div></article>
+    <article class="card" data-lv="nat"><div class="th"><button class="zm" data-zoom="../img/cert-moe.jpg" data-cap="教育部獎狀：2026 奮發向上優秀學生獎"><img src="../img/cert-moe.jpg" alt="教育部奮發向上優秀學生獎獎狀" loading="lazy" decoding="async"></button></div><div class="bd"><span class="lv">全國表揚</span><h3>教育部 2026 奮發向上優秀學生獎</h3><div class="meta">教育部，2026.05.21</div><div class="work">獎狀評語：奮發上進、服務奉獻、出類拔萃</div></div></article>
+    <article class="card" data-lv="sch"><div class="th"><button class="zm" data-zoom="../img/cert-school-rep.jpg" data-cap="2026 國際發明展校代表甄選第一名獎狀"><img src="../img/cert-school-rep.jpg" alt="校代表甄選第一名獎狀" loading="lazy" decoding="async"></button><button class="zm" data-zoom="../img/news-school.jpg" data-cap="學校官網報導：2026 德國紐倫堡第 78 屆國際發明展"><img src="../img/news-school.jpg" alt="學校官網報導截圖" loading="lazy" decoding="async"></button></div><div class="bd"><span class="lv">校內第一名</span><h3>2026 國際發明展校代表甄選</h3><div class="meta">國立勤益科技大學，2026.05.14</div><div class="work">銑削轉速參數優化系統</div></div></article>
+    <article class="card" data-lv="sch"><div class="th"><button class="zm" data-zoom="../img/cert-rank-1131.jpg" data-cap="113 學年度第 1 學期　全班第一、系排第一"><img src="../img/cert-rank-1131.jpg" alt="113-1 系排第一獎狀" loading="lazy" decoding="async"></button><button class="zm" data-zoom="../img/cert-rank-1132.jpg" data-cap="113 學年度第 2 學期　全班第一、系排第一"><img src="../img/cert-rank-1132.jpg" alt="113-2 系排第一獎狀" loading="lazy" decoding="async"></button><button class="zm" data-zoom="../img/cert-rank-1141.jpg" data-cap="114 學年度第 1 學期　全班第一、系排第一"><img src="../img/cert-rank-1141.jpg" alt="114-1 系排第一獎狀" loading="lazy" decoding="async"></button></div><div class="bd"><span class="lv">校內學業</span><h3>連續三學期全班第一、系排第一</h3><div class="meta">智慧自動化工程系，113-1、113-2、114-1</div></div></article>
+    <article class="card" data-lv="sch"><div class="th"><button class="zm" data-zoom="../img/cert-buddy.jpg" data-cap="數位學伴獎狀：113 年數位學伴計畫大學伴，認真盡責、表現優異"><img src="../img/cert-buddy.jpg" alt="數位學伴獎狀" loading="lazy" decoding="async"></button></div><div class="bd"><span class="lv">服務</span><h3>教育部 113 年數位學伴計畫　優秀大學伴</h3><div class="meta">國立勤益科技大學，2024.12</div></div></article>
   </div>
   <p class="note">發明競賽與專題獎項皆為團隊作品，指導教授為彭達仁老師、蘇怡甄老師。</p>
 </div></section>
@@ -399,10 +408,10 @@ dialog::backdrop{background:rgba(26,35,58,.9)}
     </figure>
   </div>
   <div class="shots">
-    <figure class="ph"><button class="zm" data-zoom="../img/csme-talk.jpg" data-cap="CSME 2025 研討會口頭發表"><img src="../img/csme-talk.jpg" alt="CSME 2025 台上發表"></button><figcaption>CSME 2025 口頭發表</figcaption></figure>
-    <figure class="ph"><button class="zm" data-zoom="../img/csme-poster.jpg" data-cap="CSME 2025 中國機械工程學會全國學術研討會會場"><img src="../img/csme-poster.jpg" alt="CSME 2025 會場背板前合影" style="object-position:50% 30%"></button><figcaption>CSME 2025 研討會會場</figcaption></figure>
-    <figure class="ph"><button class="zm" data-zoom="../img/cert-csme.jpg" data-cap="CSME 2025 出席證明：論文編號 E19-004"><img src="../img/cert-csme.jpg" alt="CSME 出席證明" style="object-fit:contain;background:#fff"></button><figcaption>CSME 2025 出席證明</figcaption></figure>
-    <figure class="ph"><button class="zm" data-zoom="../img/cnc-fvs.jpg" data-cap="實驗用 CNC 加工機"><img src="../img/cnc-fvs.jpg" alt="CNC 加工機"></button><figcaption>實驗用 CNC 加工機</figcaption></figure>
+    <figure class="ph"><button class="zm" data-zoom="../img/csme-talk.jpg" data-cap="CSME 2025 研討會口頭發表"><img src="../img/csme-talk.jpg" alt="CSME 2025 台上發表" loading="lazy" decoding="async"></button><figcaption>CSME 2025 口頭發表</figcaption></figure>
+    <figure class="ph"><button class="zm" data-zoom="../img/csme-poster.jpg" data-cap="CSME 2025 中國機械工程學會全國學術研討會會場"><img src="../img/csme-poster.jpg" alt="CSME 2025 會場背板前合影" style="object-position:50% 30%" loading="lazy" decoding="async"></button><figcaption>CSME 2025 研討會會場</figcaption></figure>
+    <figure class="ph"><button class="zm" data-zoom="../img/cert-csme.jpg" data-cap="CSME 2025 出席證明：論文編號 E19-004"><img src="../img/cert-csme.jpg" alt="CSME 出席證明" style="object-fit:contain;background:#fff" loading="lazy" decoding="async"></button><figcaption>CSME 2025 出席證明</figcaption></figure>
+    <figure class="ph"><button class="zm" data-zoom="../img/cnc-fvs.jpg" data-cap="實驗用 CNC 加工機"><img src="../img/cnc-fvs.jpg" alt="CNC 加工機" loading="lazy" decoding="async"></button><figcaption>實驗用 CNC 加工機</figcaption></figure>
   </div>
 </div></section>
 
@@ -418,19 +427,41 @@ dialog::backdrop{background:rgba(26,35,58,.9)}
 
   <div class="wall-h"><h3>機台前的我</h3><p>點照片可以放大</p></div>
   <div class="wall">
-    <figure class="ph"><button class="zm" data-zoom="../img/cnc-lab.jpg" data-cap="寒暑假與假日在 CNC 工廠反覆實驗"><img src="../img/cnc-lab.jpg" alt="在 CNC 加工機前做實驗"></button><figcaption>假日在 CNC 工廠反覆實驗</figcaption></figure>
-    <figure class="ph"><button class="zm" data-zoom="../img/pmc-2.jpg" data-cap="PMC 現場實作與系統測試"><img src="../img/pmc-2.jpg" alt="PMC 現場實作"></button><figcaption>PMC：現場實作與系統測試</figcaption></figure>
-    <figure class="ph"><button class="zm" data-zoom="../img/robot-lab.jpg" data-cap="在實驗室反覆練習手臂操作"><img src="../img/robot-lab.jpg" alt="實驗室練習手臂"></button><figcaption>在實驗室練習手臂操作</figcaption></figure>
-    <figure class="ph"><button class="zm" data-zoom="../img/tongtai-1.jpg" data-cap="協助東台在地廠商架設系統"><img src="../img/tongtai-1.jpg" alt="東台廠商現場架設"></button><figcaption>東台：協助架設系統</figcaption></figure>
-    <figure class="ph"><button class="zm" data-zoom="../img/line3-1.jpg" data-cap="自動化產線三期施工（2025.08）"><img src="../img/line3-1.jpg" alt="產線三期施工"></button><figcaption>產線三期施工</figcaption></figure>
-    <figure class="ph"><button class="zm" data-zoom="../img/cnc-magazine.jpg" data-cap="在加工機旁確認刀庫與加工狀態"><img src="../img/cnc-magazine.jpg" alt="確認刀庫"></button><figcaption>確認刀庫與加工狀態</figcaption></figure>
-    <figure class="ph"><button class="zm" data-zoom="../img/pmc-1.jpg" data-cap="與 PMC 工程師合作測試系統"><img src="../img/pmc-1.jpg" alt="PMC 系統測試"></button><figcaption>PMC：與工程師合作測試</figcaption></figure>
-    <figure class="ph"><button class="zm" data-zoom="../img/fanuc-class.jpg" data-cap="FANUC 機械手臂課程結業，與日本交流同學合影"><img src="../img/fanuc-class.jpg" alt="FANUC 課程合影"></button><figcaption>FANUC 課程結業合影</figcaption></figure>
-    <figure class="ph"><button class="zm" data-zoom="../img/tongtai-2.jpg" data-cap="觀察加工過程，確認資料擷取正確"><img src="../img/tongtai-2.jpg" alt="觀察加工過程"></button><figcaption>東台：確認資料擷取正確</figcaption></figure>
-    <figure class="ph"><button class="zm" data-zoom="../img/line3-2.jpg" data-cap="三期施工：與日本交流同學一起配線"><img src="../img/line3-2.jpg" alt="與日本同學配線"></button><figcaption>教日本同學配緊急開關電源</figcaption></figure>
-    <figure class="ph"><button class="zm" data-zoom="../img/line-floor.jpg" data-cap="三期施工現場的加工機與機械手臂"><img src="../img/line-floor.jpg" alt="產線現場"></button><figcaption>三期施工現場</figcaption></figure>
-    <figure class="ph"><button class="zm" data-zoom="../img/line3-done.jpg" data-cap="為期 3 天的三期施工圓滿完成，與日本交流同學合影"><img src="../img/line3-done.jpg" alt="三期施工完成合影"></button><figcaption>三期施工完成合影</figcaption></figure>
-    <figure class="ph"><button class="zm" data-zoom="../img/line2.jpg" data-cap="自動化產線二期施工紀錄（2024.12）"><img src="../img/line2.jpg" alt="產線二期施工紀錄"></button><figcaption>二期施工紀錄（2024.12）</figcaption></figure>
+    <div class="col">
+      <figure class="ph"><button class="zm vid snd" data-video="../video/arm-cnc-1.mp4" data-cap="自動化產線三期（2025.08）：手臂把工件送進 CNC 銑床，這是我們校點後整合完成的動作"><video src="../video/arm-cnc-1.mp4" muted loop playsinline preload="none" poster="../video/arm-cnc-1.jpg" width="540" height="960" aria-label="手臂把工件送進 CNC 銑床"></video></button><figcaption>手臂把工件送進 CNC 銑床</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/line3-4.jpg" data-cap="產線三期：用教導盒替手臂校點"><img src="../img/line3-4.jpg" alt="用教導盒替手臂校點" width="1050" height="1400" loading="lazy" decoding="async"></button><figcaption>用教導盒替手臂校點</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/line3-wiring.jpg" data-cap="產線三期：在加工機電控箱配線"><img src="../img/line3-wiring.jpg" alt="在加工機電控箱配線" width="1050" height="1400" loading="lazy" decoding="async"></button><figcaption>在加工機電控箱配線</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/cnc-magazine.jpg" data-cap="在加工機旁確認刀庫與加工狀態"><img src="../img/cnc-magazine.jpg" alt="確認刀庫與加工狀態" width="1050" height="1400" loading="lazy" decoding="async"></button><figcaption>確認刀庫與加工狀態</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/line3-1.jpg" data-cap="自動化產線三期施工（2025.08）"><img src="../img/line3-1.jpg" alt="產線三期施工" width="788" height="1400" loading="lazy" decoding="async"></button><figcaption>產線三期施工</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/line2.jpg" data-cap="自動化產線二期施工紀錄（2024.12）"><img src="../img/line2.jpg" alt="二期施工紀錄（2024.12）" width="512" height="288" loading="lazy" decoding="async"></button><figcaption>二期施工紀錄（2024.12）</figcaption></figure>
+    </div>
+    <div class="col">
+      <figure class="ph"><button class="zm vid snd" data-video="../video/cnc-experiment.mp4" data-cap="在工廠做銑削實驗：操作控制器，再用筆電看振動與參數數據"><video src="../video/cnc-experiment.mp4" muted loop playsinline preload="none" poster="../video/cnc-experiment.jpg" width="540" height="960" aria-label="在工廠做銑削實驗"></video></button><figcaption>在工廠做銑削實驗</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/cnc-lab.jpg" data-cap="寒暑假與假日在 CNC 工廠反覆實驗"><img src="../img/cnc-lab.jpg" alt="假日在 CNC 工廠反覆實驗" width="823" height="1400" loading="lazy" decoding="async"></button><figcaption>假日在 CNC 工廠反覆實驗</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/line3-crimp.jpg" data-cap="產線三期：和日本交流同學一起做線材"><img src="../img/line3-crimp.jpg" alt="和日本同學一起做線材" width="1050" height="1400" loading="lazy" decoding="async"></button><figcaption>和日本同學一起做線材</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/line3-3.jpg" data-cap="產線三期：在手臂治具旁一起校點"><img src="../img/line3-3.jpg" alt="在手臂治具旁校點" width="1050" height="1400" loading="lazy" decoding="async"></button><figcaption>在手臂治具旁校點</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/line3-2.jpg" data-cap="三期施工：與日本交流同學一起配線"><img src="../img/line3-2.jpg" alt="教日本同學配緊急開關電源" width="1050" height="1400" loading="lazy" decoding="async"></button><figcaption>教日本同學配緊急開關電源</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/line3-done.jpg" data-cap="為期 3 天的三期施工圓滿完成，與日本交流同學合影"><img src="../img/line3-done.jpg" alt="三期施工完成合影" width="1400" height="1050" loading="lazy" decoding="async"></button><figcaption>三期施工完成合影</figcaption></figure>
+    </div>
+    <div class="col">
+      <figure class="ph"><button class="zm vid snd" data-video="../video/arm-cnc-2.mp4" data-cap="自動化產線三期（2025.08）：手臂取放工件"><video src="../video/arm-cnc-2.mp4" muted loop playsinline preload="none" poster="../video/arm-cnc-2.jpg" width="540" height="960" aria-label="手臂取放工件"></video></button><figcaption>手臂取放工件</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/robot-pendant.jpg" data-cap="FANUC 機械手臂課程：以教導盒操作手臂（2025.07）"><img src="../img/robot-pendant.jpg" alt="以教導盒操作手臂" width="1050" height="1400" loading="lazy" decoding="async"></button><figcaption>以教導盒操作手臂</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/tongtai-3.jpg" data-cap="東台：在機台旁用筆電擷取資料"><img src="../img/tongtai-3.jpg" alt="東台：在機台旁擷取資料" width="1050" height="1400" loading="lazy" decoding="async"></button><figcaption>東台：在機台旁擷取資料</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/pmc-1.jpg" data-cap="與 PMC 工程師合作測試系統"><img src="../img/pmc-1.jpg" alt="PMC：與工程師合作測試" width="1400" height="1054" loading="lazy" decoding="async"></button><figcaption>PMC：與工程師合作測試</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/robot-lab-2.jpg" data-cap="在實驗室調整機械手臂與治具"><img src="../img/robot-lab-2.jpg" alt="在實驗室調整手臂治具" width="1050" height="1400" loading="lazy" decoding="async"></button><figcaption>在實驗室調整手臂治具</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/fanuc-class.jpg" data-cap="FANUC 機械手臂課程結業，與日本交流同學合影"><img src="../img/fanuc-class.jpg" alt="FANUC 課程結業合影" width="1400" height="1050" loading="lazy" decoding="async"></button><figcaption>FANUC 課程結業合影</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/line3-banner.jpg" data-cap="產線三期：與日本諏訪東京理科大學交流團合影"><img src="../img/line3-banner.jpg" alt="與日本交流團合影" width="1400" height="596" loading="lazy" decoding="async"></button><figcaption>與日本交流團合影</figcaption></figure>
+    </div>
+    <div class="col">
+      <figure class="ph"><button class="zm vid" data-video="../video/line3-overview.mp4" data-cap="自動化產線三期施工現場全景（2025.08）"><video src="../video/line3-overview.mp4" muted loop playsinline preload="none" poster="../video/line3-overview.jpg" width="960" height="540" aria-label="產線三期施工現場全景"></video></button><figcaption>產線三期施工現場全景</figcaption></figure>
+      <figure class="ph"><button class="zm vid snd" data-video="../video/arm-cnc-3.mp4" data-cap="自動化產線三期（2025.08）：手臂與 CNC 銑床整合運作"><video src="../video/arm-cnc-3.mp4" muted loop playsinline preload="none" poster="../video/arm-cnc-3.jpg" width="540" height="960" aria-label="手臂與 CNC 銑床整合運作"></video></button><figcaption>手臂與 CNC 銑床整合運作</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/pmc-2.jpg" data-cap="PMC 現場實作與系統測試"><img src="../img/pmc-2.jpg" alt="PMC：現場實作與系統測試" width="1400" height="1054" loading="lazy" decoding="async"></button><figcaption>PMC：現場實作與系統測試</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/robot-lab.jpg" data-cap="在實驗室反覆練習手臂操作"><img src="../img/robot-lab.jpg" alt="在實驗室練習手臂操作" width="1050" height="1400" loading="lazy" decoding="async"></button><figcaption>在實驗室練習手臂操作</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/fanuc-training.jpg" data-cap="FANUC 機械手臂課程：講師示範教導盒操作（2025.07）"><img src="../img/fanuc-training.jpg" alt="FANUC 課程：講師示範" width="1400" height="788" loading="lazy" decoding="async"></button><figcaption>FANUC 課程：講師示範</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/tongtai-1.jpg" data-cap="協助東台在地廠商架設系統"><img src="../img/tongtai-1.jpg" alt="東台：協助架設系統" width="1400" height="1050" loading="lazy" decoding="async"></button><figcaption>東台：協助架設系統</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/tongtai-2.jpg" data-cap="觀察加工過程，確認資料擷取正確"><img src="../img/tongtai-2.jpg" alt="東台：確認資料擷取正確" width="1050" height="1400" loading="lazy" decoding="async"></button><figcaption>東台：確認資料擷取正確</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/line-floor.jpg" data-cap="三期施工現場的加工機與機械手臂"><img src="../img/line-floor.jpg" alt="三期施工現場" width="1050" height="1400" loading="lazy" decoding="async"></button><figcaption>三期施工現場</figcaption></figure>
+    </div>
   </div>
 </div></section>
 
@@ -440,18 +471,65 @@ dialog::backdrop{background:rgba(26,35,58,.9)}
     <div><h3>在國際展場用英文說明作品</h3><p>在 iENA 展位配合海報與筆電畫面，向不同背景的來訪者說明功能與應用。面對不同聽眾，我練習把研究整理成容易理解的說法；在 TIE、技專成果展與均豪競賽，也持續練習先聽清楚問題、再調整說明方式。</p></div>
     <div><h3>站上台，也走進偏鄉</h3><p>擔任數位學伴時，我看見偏鄉孩子缺少陪伴與教育資源，耐心設計遊戲引起學習興趣。擔任反毒營隊主持人與學校典禮司儀，讓我學會事前熟悉流程、現場保持專注，負責台上與台下的銜接。</p></div>
   </div>
-  <div class="shots">
-    <figure class="ph"><button class="zm" data-zoom="../img/iena-explain-1.jpg" data-cap="iENA 2026：在展位以英文向來賓說明作品"><img src="../img/iena-explain-1.jpg" alt="iENA 英文解說" style="object-position:50% 30%"></button><figcaption>iENA：以英文向來賓說明</figcaption></figure>
-    <figure class="ph"><button class="zm" data-zoom="../img/iena-explain-3.jpg" data-cap="iENA 2026：回應各國來賓的現場提問"><img src="../img/iena-explain-3.jpg" alt="iENA 回應提問"></button><figcaption>iENA：回應現場提問</figcaption></figure>
-    <figure class="ph"><button class="zm" data-zoom="../img/iena-explain-2.jpg" data-cap="iENA 2026：在展位與來賓交流"><img src="../img/iena-explain-2.jpg" alt="iENA 展位交流" style="object-position:50% 55%"></button><figcaption>iENA：在展位與來賓交流</figcaption></figure>
-    <figure class="ph"><button class="zm" data-zoom="../img/iena-setup.jpg" data-cap="iENA 2026：架設展位與展示設備"><img src="../img/iena-setup.jpg" alt="iENA 架設展位"></button><figcaption>iENA：架設展位與設備</figcaption></figure>
-    <figure class="ph"><button class="zm" data-zoom="../img/iena-team.jpg" data-cap="iENA 2026：與指導老師和團隊合影"><img src="../img/iena-team.jpg" alt="iENA 團隊合影"></button><figcaption>iENA：團隊合影</figcaption></figure>
-    <figure class="ph"><button class="zm" data-zoom="../img/tie-judge.jpg" data-cap="TIE 2026：向評審介紹作品"><img src="../img/tie-judge.jpg" alt="TIE 向評審介紹"></button><figcaption>TIE：向評審介紹作品</figcaption></figure>
-    <figure class="ph"><button class="zm" data-zoom="../img/gallant-ai.jpg" data-cap="均豪 AI 智動化競賽：介紹研究成果（2025.07）"><img src="../img/gallant-ai.jpg" alt="均豪競賽介紹成果"></button><figcaption>均豪 AI 智動化競賽</figcaption></figure>
-    <figure class="ph"><button class="zm" data-zoom="../img/camp-host.jpg" data-cap="擔任偏鄉國小反毒營隊主持人"><img src="../img/camp-host.jpg" alt="反毒營隊主持"></button><figcaption>偏鄉反毒營隊主持人</figcaption></figure>
-    <figure class="ph"><button class="zm" data-zoom="../img/mc-grad.jpg" data-cap="擔任 115 級畢業典禮司儀"><img src="../img/mc-grad.jpg" alt="畢業典禮司儀" style="object-position:50% 25%"></button><figcaption>115 級畢業典禮司儀</figcaption></figure>
-    <figure class="ph"><button class="zm" data-zoom="../img/mc-freshman.jpg" data-cap="擔任 114 學年度新生入學輔導司儀"><img src="../img/mc-freshman.jpg" alt="新生入學輔導司儀"></button><figcaption>新生入學輔導司儀</figcaption></figure>
-    <figure class="ph"><button class="zm" data-zoom="../img/mc-press.jpg" data-cap="擔任系上捐贈軟體記者會司儀"><img src="../img/mc-press.jpg" alt="記者會司儀"></button><figcaption>系上捐贈軟體記者會司儀</figcaption></figure>
+  <div class="wall-h"><h3>iENA 2026 德國紐倫堡</h3><p>全程用英文向各國來賓說明作品</p></div>
+  <div class="wall">
+    <div class="col">
+      <figure class="ph"><button class="zm" data-zoom="../img/iena-banner.jpg" data-cap="iENA 2026 德國紐倫堡國際發明展：在大會看板前"><img src="../img/iena-banner.jpg" alt="在 iENA 大會看板前" width="1050" height="1400" loading="lazy" decoding="async"></button><figcaption>在 iENA 大會看板前</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/iena-setup-2.jpg" data-cap="iENA 2026：開展前布置展位電腦"><img src="../img/iena-setup-2.jpg" alt="開展前布置展位" width="1400" height="1050" loading="lazy" decoding="async"></button><figcaption>開展前布置展位</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/iena-team.jpg" data-cap="iENA 2026：與指導老師和團隊合影"><img src="../img/iena-team.jpg" alt="與指導老師和團隊合影" width="591" height="444" loading="lazy" decoding="async"></button><figcaption>與指導老師和團隊合影</figcaption></figure>
+    </div>
+    <div class="col">
+      <figure class="ph"><button class="zm" data-zoom="../img/iena-explain-1.jpg" data-cap="iENA 2026：在展位以英文向來賓說明作品"><img src="../img/iena-explain-1.jpg" alt="以英文向來賓說明" width="1050" height="1400" loading="lazy" decoding="async" style="object-position:50% 30%"></button><figcaption>以英文向來賓說明</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/iena-guests.jpg" data-cap="iENA 2026：與國際來賓合影"><img src="../img/iena-guests.jpg" alt="與國際來賓合影" width="1400" height="1050" loading="lazy" decoding="async"></button><figcaption>與國際來賓合影</figcaption></figure>
+    </div>
+    <div class="col">
+      <figure class="ph"><button class="zm" data-zoom="../img/iena-booth.jpg" data-cap="iENA 2026：在展位 A41-12 準備迎接來賓"><img src="../img/iena-booth.jpg" alt="在展位準備迎接來賓" width="1400" height="1050" loading="lazy" decoding="async"></button><figcaption>在展位準備迎接來賓</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/iena-explain-3.jpg" data-cap="iENA 2026：回應各國來賓的現場提問"><img src="../img/iena-explain-3.jpg" alt="回應現場提問" width="591" height="444" loading="lazy" decoding="async"></button><figcaption>回應現場提問</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/iena-ceremony.jpg" data-cap="iENA 2026：頒獎典禮台上"><img src="../img/iena-ceremony.jpg" alt="頒獎典禮台上" width="1050" height="1400" loading="lazy" decoding="async"></button><figcaption>頒獎典禮台上</figcaption></figure>
+    </div>
+    <div class="col">
+      <figure class="ph"><button class="zm" data-zoom="../img/iena-explain-2.jpg" data-cap="iENA 2026：在展位與來賓交流"><img src="../img/iena-explain-2.jpg" alt="在展位與來賓交流" width="1050" height="1400" loading="lazy" decoding="async"></button><figcaption>在展位與來賓交流</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/iena-setup.jpg" data-cap="iENA 2026：架設展位與展示設備"><img src="../img/iena-setup.jpg" alt="架設展位與設備" width="1400" height="1050" loading="lazy" decoding="async"></button><figcaption>架設展位與設備</figcaption></figure>
+    </div>
+  </div>
+  <div class="wall-h"><h3>TIE、技專成果展與均豪競賽</h3><p>先聽清楚問題，再調整說明方式</p></div>
+  <div class="wall">
+    <div class="col">
+      <figure class="ph"><button class="zm" data-zoom="../img/tie-trophy.jpg" data-cap="TIE 2026 台灣創新技術博覽會頒獎典禮"><img src="../img/tie-trophy.jpg" alt="TIE 2026 頒獎典禮" width="1050" height="1400" loading="lazy" decoding="async"></button><figcaption>TIE 2026 頒獎典禮</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/vocational-explain.jpg" data-cap="技專成果展：現場說明作品"><img src="../img/vocational-explain.jpg" alt="技專成果展：現場說明" width="1400" height="1050" loading="lazy" decoding="async"></button><figcaption>技專成果展：現場說明</figcaption></figure>
+    </div>
+    <div class="col">
+      <figure class="ph"><button class="zm" data-zoom="../img/tie-booth-team.jpg" data-cap="TIE 2026：勤益科大展位團隊合影"><img src="../img/tie-booth-team.jpg" alt="TIE：展位團隊合影" width="1050" height="1400" loading="lazy" decoding="async"></button><figcaption>TIE：展位團隊合影</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/gallant-present.jpg" data-cap="均豪 AI 智動化競賽：在作品海報前（2025.07）"><img src="../img/gallant-present.jpg" alt="均豪競賽：在作品海報前" width="1400" height="934" loading="lazy" decoding="async"></button><figcaption>均豪競賽：在作品海報前</figcaption></figure>
+    </div>
+    <div class="col">
+      <figure class="ph"><button class="zm" data-zoom="../img/tie-judge.jpg" data-cap="TIE 2026：向評審介紹作品"><img src="../img/tie-judge.jpg" alt="TIE：向評審介紹作品" width="1400" height="1050" loading="lazy" decoding="async"></button><figcaption>TIE：向評審介紹作品</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/vocational-booth.jpg" data-cap="2026 全國技專校院實務專題成果展：AI 智慧切削節能與品質優化系統展位"><img src="../img/vocational-booth.jpg" alt="技專成果展：我們的展位" width="1400" height="1050" loading="lazy" decoding="async"></button><figcaption>技專成果展：我們的展位</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/gallant-ai.jpg" data-cap="均豪 AI 智動化競賽：介紹研究成果（2025.07）"><img src="../img/gallant-ai.jpg" alt="均豪競賽：介紹研究成果" width="1400" height="934" loading="lazy" decoding="async"></button><figcaption>均豪競賽：介紹研究成果</figcaption></figure>
+    </div>
+    <div class="col">
+      <figure class="ph"><button class="zm" data-zoom="../img/tie-explain.jpg" data-cap="TIE 2026：向來賓說明作品"><img src="../img/tie-explain.jpg" alt="TIE：向來賓說明作品" width="1400" height="1050" loading="lazy" decoding="async"></button><figcaption>TIE：向來賓說明作品</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/vocational-group.jpg" data-cap="2026 全國技專校院學生實務專題製作競賽暨成果展合影"><img src="../img/vocational-group.jpg" alt="技專成果展合影" width="1400" height="1050" loading="lazy" decoding="async"></button><figcaption>技專成果展合影</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/gallant-team.jpg" data-cap="均豪 AI 智動化競賽：團隊合影（2025.07）"><img src="../img/gallant-team.jpg" alt="均豪競賽：團隊合影" width="1400" height="1050" loading="lazy" decoding="async"></button><figcaption>均豪競賽：團隊合影</figcaption></figure>
+    </div>
+  </div>
+  <div class="wall-h"><h3>主持與服務</h3><p>站上台，也走進偏鄉</p></div>
+  <div class="wall">
+    <div class="col">
+      <figure class="ph"><button class="zm" data-zoom="../img/mc-grad-2.jpg" data-cap="擔任 115 級畢業典禮司儀"><img src="../img/mc-grad-2.jpg" alt="115 級畢業典禮司儀" width="1050" height="1400" loading="lazy" decoding="async"></button><figcaption>115 級畢業典禮司儀</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/mc-press.jpg" data-cap="擔任系上捐贈軟體記者會司儀"><img src="../img/mc-press.jpg" alt="系上捐贈軟體記者會司儀" width="1400" height="1050" loading="lazy" decoding="async"></button><figcaption>系上捐贈軟體記者會司儀</figcaption></figure>
+    </div>
+    <div class="col">
+      <figure class="ph"><button class="zm" data-zoom="../img/camp-host.jpg" data-cap="擔任偏鄉國小反毒營隊主持人"><img src="../img/camp-host.jpg" alt="偏鄉反毒營隊主持人" width="1400" height="933" loading="lazy" decoding="async"></button><figcaption>偏鄉反毒營隊主持人</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/mc-freshman.jpg" data-cap="擔任 114 學年度新生入學輔導司儀"><img src="../img/mc-freshman.jpg" alt="新生入學輔導司儀" width="1400" height="1050" loading="lazy" decoding="async"></button><figcaption>新生入學輔導司儀</figcaption></figure>
+    </div>
+    <div class="col">
+      <figure class="ph"><button class="zm" data-zoom="../img/mc-grad.jpg" data-cap="擔任 115 級畢業典禮司儀"><img src="../img/mc-grad.jpg" alt="畢業典禮台上" width="681" height="908" loading="lazy" decoding="async" style="object-position:50% 25%"></button><figcaption>畢業典禮台上</figcaption></figure>
+    </div>
+    <div class="col">
+      <figure class="ph"><button class="zm" data-zoom="../img/camp-kids.jpg" data-cap="反毒營隊：帶國小學童玩闖關遊戲"><img src="../img/camp-kids.jpg" alt="帶國小學童玩遊戲" width="1400" height="933" loading="lazy" decoding="async"></button><figcaption>帶國小學童玩遊戲</figcaption></figure>
+      <figure class="ph"><button class="zm" data-zoom="../img/base-sign.jpg" data-cap="系上捐贈軟體記者會：在智慧製造人才培育與技術研發基地前"><img src="../img/base-sign.jpg" alt="記者會：研發基地揭牌" width="1050" height="1400" loading="lazy" decoding="async"></button><figcaption>記者會：研發基地揭牌</figcaption></figure>
+    </div>
   </div>
 </div></section>
 
@@ -474,7 +552,7 @@ dialog::backdrop{background:rgba(26,35,58,.9)}
   <p>本網站整理申請「116 年青年百億海外圓夢基金計畫　M-9-21 加國機械工程實作」之學習與獲獎佐證。照片與獎狀皆由本人提供，內容更新至 2026 年 11 月。</p></div>
 </div></footer>
 
-<dialog id="lb" aria-label="放大檢視"><div class="lbx"><img id="lbimg" alt=""><video id="lbvid" controls playsinline hidden></video><p id="lbcap"></p><div class="lbb"><button id="lbprev" aria-label="上一張">←</button><button id="lbclose">關閉</button><button id="lbnext" aria-label="下一張">→</button></div></div></dialog>
+<dialog id="lb" aria-label="放大檢視"><div class="lbx"><img id="lbimg" alt="" loading="lazy" decoding="async"><video id="lbvid" controls playsinline hidden></video><p id="lbcap"></p><div class="lbb"><button id="lbprev" aria-label="上一張">←</button><button id="lbclose">關閉</button><button id="lbnext" aria-label="下一張">→</button></div></div></dialog>
 
 <script>
 {
@@ -496,7 +574,7 @@ dialog::backdrop{background:rgba(26,35,58,.9)}
   }));
 
   // 影片牆：進入畫面才播放（靜音循環），離開就暫停
-  const vids = document.querySelectorAll('.wall video');
+  const vids = document.querySelectorAll('.zm video');
   if (vids.length && !calm && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
@@ -516,7 +594,7 @@ dialog::backdrop{background:rgba(26,35,58,.9)}
     const v = el.dataset.video;
     lbVid.pause();
     lbImg.hidden = !!v; lbVid.hidden = !v;
-    if (v) { lbVid.src = v; lbVid.play().catch(() => {}); }
+    if (v) { lbVid.src = v; lbVid.muted = false; lbVid.play().catch(() => {}); }
     else { lbImg.src = el.dataset.zoom; lbImg.alt = el.dataset.cap || ''; lbVid.removeAttribute('src'); }
     lbCap.textContent = el.dataset.cap || '';
     if (!lb.open) { try { lb.showModal(); } catch (e) { lb.setAttribute('open', ''); } }
