@@ -320,17 +320,18 @@ dialog::backdrop{background:rgba(26,35,58,.9)}
 /* 兩側的去背小貼紙 */
 section>.wrap{position:relative}
 .head{display:flow-root}
-.side-me{float:right;width:auto;height:auto;max-height:170px;max-width:118px;margin:0 0 10px 16px;transform:rotate(4deg);filter:drop-shadow(3px 3px 0 var(--ink));transition:transform .25s}
+.side-me{float:right;width:auto;height:auto;max-height:calc(170px*var(--s,1));max-width:calc(118px*var(--s,1));margin:0 0 10px 16px;transform:rotate(4deg);filter:drop-shadow(3px 3px 0 var(--ink));transition:transform .25s}
 .side-me:hover{transform:rotate(0) scale(1.06)}
-@media(max-width:560px){.side-me{max-height:132px;max-width:92px;margin-left:10px}}
+@media(max-width:560px){.side-me{max-height:calc(132px*var(--s,1));max-width:calc(92px*var(--s,1));margin-left:10px}}
 @media(min-width:1300px){
-  .side-me{position:absolute;float:none;margin:0;top:var(--t,0);max-height:clamp(180px,15vw,240px);max-width:calc((100vw - min(100vw,1120px))/2 + max(5vw,18px) - 36px);z-index:1}
+  .side-me{position:absolute;float:none;margin:0;top:var(--t,0);max-height:calc(clamp(180px,15vw,240px)*var(--s,1));max-width:calc((100vw - min(100vw,1120px))/2 + max(5vw,18px) - 36px);z-index:1}
   .side-me.L{right:calc(100% - max(5vw,18px) + 24px);transform:rotate(-5deg)}
   .side-me.R{left:calc(100% - max(5vw,18px) + 24px);transform:rotate(5deg)}
   .side-me:hover{transform:rotate(0) scale(1.06)}
 }
-.pass .side .cut img{height:320px}
-@media(max-width:760px){.pass .side .cut img{height:180px}}
+.pass .side .cut{display:block}
+.pass .side .cut img{height:auto;width:100%;max-width:200px;margin:0 auto}
+@media(max-width:760px){.pass .side .cut img{width:130px}}
 </style>
 </head>
 <body>
@@ -405,7 +406,7 @@ section>.wrap{position:relative}
   <div class="head"><div class="kick" aria-hidden="true"><span class="part">Part.<b>01</b></span><i class="blk-y"></i><svg class="doo"><use href="#d-sparkle"/></svg></div><div class="ttl"><h2>30 秒速覽</h2><span class="scr" aria-hidden="true">at a glance</span></div></div>
   <div class="pass">
     <div class="side">
-      <button class="zm cut" data-zoom="../img/profile.jpg" data-cap="iENA 2026 德國紐倫堡：在展位前"><img src="../img/me-booth.webp" alt="夏子晴在 iENA 展位前比讚" width="187" height="627"></button><svg class="doo pass-star" aria-hidden="true"><use href="#d-heart"/></svg>
+      <span class="cut"><img src="../img/st-wood.webp" alt="夏子晴拿著自己做的木椅" width="385" height="446"></span><svg class="doo pass-star" aria-hidden="true"><use href="#d-heart"/></svg>
       <div><div class="nm">夏子晴</div><div class="dept">國立勤益科技大學<br>智慧自動化工程系</div></div>
     </div>
     <div class="facts">
@@ -424,7 +425,7 @@ section>.wrap{position:relative}
 </div></section>
 
 <section id="journey" style="padding-top:0"><div class="wrap">
-  <div class="head"><img class="side-me L" src="../img/st-farm.webp" alt="在農場拿著剛摘的空心菜" width="250" height="488" loading="lazy" decoding="async" style="--t:0px"><div class="kick" aria-hidden="true"><span class="part">Part.<b>02</b></span><i class="blk-p"></i><svg class="doo"><use href="#d-star"/></svg></div><div class="ttl"><h2>成長歷程</h2><span class="scr" aria-hidden="true">my journey</span></div><p class="sub">每一次重來，都通往更大的舞台</p></div>
+  <div class="head"><img class="side-me L" src="../img/st-farm.webp" alt="在農場拿著剛摘的空心菜" width="250" height="488" loading="lazy" decoding="async" style="--t:0px;--s:1"><div class="kick" aria-hidden="true"><span class="part">Part.<b>02</b></span><i class="blk-p"></i><svg class="doo"><use href="#d-star"/></svg></div><div class="ttl"><h2>成長歷程</h2><span class="scr" aria-hidden="true">my journey</span></div><p class="sub">每一次重來，都通往更大的舞台</p></div>
   <ol class="path">
     <li><span class="d">2024–2026</span><span class="dot"></span><div class="c"><div class="t"><h3>連續四學期全班第一、系排第一</h3><span class="tag t-study">學業</span></div><p>113-1、113-2、114-1、114-2；研究與競賽同時進行，成績沒有落下。</p><a class="go" href="#awards">看獎狀</a></div></li>
     <li><span class="d">2024.12</span><span class="dot"></span><div class="c"><div class="t"><h3>自動化產線二期架設</h3><span class="tag t-work">產學</span></div><p>6 台加工機、3 支機械手臂；從學習者成長為能操作手臂的人。</p><a class="go" href="#industry">看照片</a></div></li>
@@ -442,7 +443,7 @@ section>.wrap{position:relative}
 </div></section>
 
 <section id="awards" style="padding-top:0"><div class="wrap">
-  <div class="head"><img class="side-me R" src="../img/st-medal.webp" alt="拿著 TIE 2026 銅牌" width="237" height="468" loading="lazy" decoding="async" style="--t:-6px"><div class="kick" aria-hidden="true"><span class="part">Part.<b>03</b></span><i class="blk-y"></i><svg class="doo"><use href="#d-medal"/></svg></div><div class="ttl"><h2>獲獎紀錄</h2><span class="scr" aria-hidden="true">awards</span></div><p>點任一張圖可以放大看獎狀與現場照片。</p></div>
+  <div class="head"><img class="side-me R" src="../img/st-medal.webp?v=2" alt="拿著 TIE 2026 銅牌" width="314" height="628" loading="lazy" decoding="async" style="--t:-14px;--s:1.4"><div class="kick" aria-hidden="true"><span class="part">Part.<b>03</b></span><i class="blk-y"></i><svg class="doo"><use href="#d-medal"/></svg></div><div class="ttl"><h2>獲獎紀錄</h2><span class="scr" aria-hidden="true">awards</span></div><p>點任一張圖可以放大看獎狀與現場照片。</p></div>
   <div class="chips" role="group" aria-label="依層級篩選"><button data-f="all" aria-pressed="true">全部</button><button data-f="int" aria-pressed="false">國際</button><button data-f="nat" aria-pressed="false">全國</button><button data-f="sch" aria-pressed="false">校內與服務</button><button data-f="cert" aria-pressed="false">專利與證照</button></div>
   <div class="aw">
     <article class="card" data-lv="int"><div class="th"><button class="zm" data-zoom="../img/cert-iena-gold.jpg" data-cap="iENA 2026 金牌獎狀（Certificate of Honour）"><img src="../img/cert-iena-gold.jpg" alt="iENA 2026 金牌獎狀" loading="lazy" decoding="async"></button><button class="zm photo" data-zoom="../img/iena-gold-stage.jpg" data-cap="iENA 2026 金牌頒獎"><img src="../img/iena-gold-stage.jpg" alt="金牌頒獎照" style="object-position:50% 60%" loading="lazy" decoding="async"></button></div><div class="bd"><span class="lv"><svg aria-hidden="true"><use href="#medal"/></svg>國際金牌</span><h3>iENA 2026 德國紐倫堡國際發明展</h3><div class="meta">Goldmedaille，大學組發明類<br>2026.10.31–11.02　Nuremberg Messe</div><div class="work">銑削轉速參數優化系統<br>Milling Speed Parameter Optimization System</div></div></article>
@@ -462,7 +463,7 @@ section>.wrap{position:relative}
 </div></section>
 
 <section id="research" style="padding-top:0"><div class="wrap">
-  <div class="head"><img class="side-me L" src="../img/st-explain.webp" alt="在技專成果展解說作品" width="446" height="436" loading="lazy" decoding="async" style="--t:10px"><div class="kick" aria-hidden="true"><span class="part">Part.<b>04</b></span><i class="blk-m"></i><svg class="doo"><use href="#d-bulb"/></svg></div><div class="ttl"><h2>研究</h2><span class="scr" aria-hidden="true">research</span></div><p class="sub">讓 CNC 銑削更穩、更準、更省電</p></div>
+  <div class="head"><img class="side-me L" src="../img/st-explain.webp" alt="在技專成果展解說作品" width="446" height="436" loading="lazy" decoding="async" style="--t:10px;--s:1"><div class="kick" aria-hidden="true"><span class="part">Part.<b>04</b></span><i class="blk-m"></i><svg class="doo"><use href="#d-bulb"/></svg></div><div class="ttl"><h2>研究</h2><span class="scr" aria-hidden="true">research</span></div><p class="sub">讓 CNC 銑削更穩、更準、更省電</p></div>
   <div class="two">
     <div>
       <p style="margin:0">銑削時的轉速與進給，同時決定震動、加工品質與耗電。我的研究用 AI 智慧判斷搭配多目標優化，替加工機找出能同時兼顧三者的切削參數，希望做出一套能幫助台灣加工業的工具。</p>
@@ -504,7 +505,7 @@ section>.wrap{position:relative}
 </div></section>
 
 <section id="industry" style="padding-top:0"><div class="wrap">
-  <div class="head"><img class="side-me R" src="../img/st-wood.webp" alt="拿著自己做的木椅" width="385" height="446" loading="lazy" decoding="async" style="--t:0px"><div class="kick" aria-hidden="true"><span class="part">Part.<b>05</b></span><i class="blk-m"></i><svg class="doo"><use href="#d-gear"/></svg></div><div class="ttl"><h2>產學實作</h2><span class="scr" aria-hidden="true">hands-on</span></div><p class="sub">技術真的解決了現場問題</p><p>從實驗室到工廠，從學習者到手臂操作者。</p></div>
+  <div class="head"><img class="side-me R" src="../img/me-booth.webp" alt="在 iENA 展位前比讚" width="187" height="627" loading="lazy" decoding="async" style="--t:-6px;--s:1.2"><div class="kick" aria-hidden="true"><span class="part">Part.<b>05</b></span><i class="blk-m"></i><svg class="doo"><use href="#d-gear"/></svg></div><div class="ttl"><h2>產學實作</h2><span class="scr" aria-hidden="true">hands-on</span></div><p class="sub">技術真的解決了現場問題</p><p>從實驗室到工廠，從學習者到手臂操作者。</p></div>
   <div class="ind">
     <div class="blk"><span class="when">科研單位</span><h3>PMC 精密機械研究發展中心</h3><p>與科研單位工程師合作，在實機加工現場測試感測訊號與系統穩定度，並把系統開發進工業電腦。</p></div>
     <div class="blk"><span class="when">在地廠商</span><h3>東台：在地廠商系統架設</h3><p>走進工廠協助 5 間公司架設系統，在機台旁即時監控加工振動、確認資料回傳完整，讓研究成果落地。</p></div>
@@ -555,7 +556,7 @@ section>.wrap{position:relative}
 </div></section>
 
 <section id="voice" style="padding-top:0"><div class="wrap">
-  <div class="head"><img class="side-me L" src="../img/st-mc.webp" alt="擔任畢業典禮司儀" width="279" height="466" loading="lazy" decoding="async" style="--t:-4px"><div class="kick" aria-hidden="true"><span class="part">Part.<b>06</b></span><i class="blk-p"></i><svg class="doo"><use href="#d-chat"/></svg></div><div class="ttl"><h2>表達與回饋</h2><span class="scr" aria-hidden="true">giving back</span></div><p class="sub">把研究說清楚，也把資源帶回去</p></div>
+  <div class="head"><img class="side-me L" src="../img/st-mc.webp" alt="擔任畢業典禮司儀" width="279" height="466" loading="lazy" decoding="async" style="--t:-4px;--s:1"><div class="kick" aria-hidden="true"><span class="part">Part.<b>06</b></span><i class="blk-p"></i><svg class="doo"><use href="#d-chat"/></svg></div><div class="ttl"><h2>表達與回饋</h2><span class="scr" aria-hidden="true">giving back</span></div><p class="sub">把研究說清楚，也把資源帶回去</p></div>
   <div class="two">
     <div><h3>在國際展場用英文說明作品</h3><p>在 iENA 展位配合海報與筆電畫面，向不同背景的來訪者說明功能與應用。面對不同聽眾，我練習把研究整理成容易理解的說法；在 TIE、技專成果展與均豪競賽，也持續練習先聽清楚問題、再調整說明方式。</p></div>
     <div><h3>站上台，也走進偏鄉</h3><p>擔任數位學伴時，我看見偏鄉孩子缺少陪伴與教育資源，耐心設計遊戲引起學習興趣。擔任反毒營隊主持人與學校典禮司儀，讓我學會事前熟悉流程、現場保持專注，負責台上與台下的銜接。</p></div>
@@ -624,7 +625,7 @@ section>.wrap{position:relative}
 
 <section id="next"><div class="wrap">
   <div class="next-top"><div class="head"><div class="kick" aria-hidden="true"><span class="part">Part.<b>07</b></span><i class="blk-w"></i><svg class="doo"><use href="#d-plane"/></svg></div><div class="ttl"><h2>下一站：BCIT</h2><span class="scr" aria-hidden="true">next stop</span></div><p class="sub">116 年青年百億海外圓夢基金　加國機械工程實作</p><p>我的研究讓單一台加工機更省電；BCIT 的課程讓我把眼光放到整個產品的生命週期。以下對照計畫課程與我已具備的基礎。</p></div>
-  <figure class="me-next"><img src="../img/st-travel.webp" alt="夏子晴在德國羅騰堡古城牆上比耶" width="347" height="524" loading="lazy" decoding="async"><svg class="doo d1" aria-hidden="true"><use href="#d-sparkle"/></svg><svg class="doo d2" aria-hidden="true"><use href="#d-heart"/></svg></figure></div>
+  <figure class="me-next"><img src="../img/st-travel.webp?v=2" alt="夏子晴在德國羅騰堡古城牆上比耶" width="389" height="524" loading="lazy" decoding="async"><svg class="doo d1" aria-hidden="true"><use href="#d-sparkle"/></svg><svg class="doo d2" aria-hidden="true"><use href="#d-heart"/></svg></figure></div>
   <div class="route">
     <div class="cols" aria-hidden="true"><span>BCIT 課程</span><span>我已具備</span><span>想帶回台灣</span></div>
     <div class="row"><div>鋰離子電池回收專案（7/13–7/16）、氣候拼圖 Climate Fresk（7/23）</div><div><span class="lab">我已具備</span>以「節能切削」為研究主軸，熟悉加工現場的能耗問題</div><div><span class="lab">想帶回台灣</span>把回收與生命週期的觀點，加進加工能耗的評估</div></div>
