@@ -7,7 +7,7 @@
 <meta name="description" content="夏子晴，國立勤益科技大學智慧自動化工程系。CNC 銑削參數優化研究，iENA 2026 國際發明展金牌。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Huninn&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* 設計筆記
    語氣　乾淨、可愛、可信：給審查委員看的學習歷程，但看得出是一個會笑的人
@@ -27,6 +27,7 @@
   --sky-soft:#e6efff;
   --r:18px;
   --round:"Huninn","粉圓","Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --script:"Great Vibes","Snell Roundhand",cursive;
   --body:"Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;
 }
 *{box-sizing:border-box;min-width:0}
@@ -263,6 +264,110 @@ dialog::backdrop{background:rgba(26,35,58,.9)}
   .steps .ar{display:none}
   footer .wrap{grid-template-columns:minmax(0,1fr)}
 }
+/* 可愛雜誌風點綴：Part 編號、手寫英文、手繪小圖示、去背貼紙、剪貼簿 */
+.doo{width:34px;height:34px;flex:none;overflow:visible}
+.head{max-width:none}
+.head>p{max-width:44em}
+.kick{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.part{font-family:var(--round);font-size:16px;color:var(--mute);line-height:1}
+.part b{font-weight:400;font-size:34px;color:var(--ink);margin-left:3px;letter-spacing:.02em}
+.kick i{display:block;width:30px;height:11px;border-radius:3px;border:2px solid var(--ink)}
+.blk-y{background:var(--y)} .blk-p{background:var(--pink)} .blk-m{background:var(--mint)} .blk-w{background:#fff}
+.ttl{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 20px}
+.scr{font-family:var(--script);font-size:clamp(42px,5.4vw,66px);line-height:.9;color:var(--pink);transform:rotate(-6deg) translateY(6px);transform-origin:left bottom;white-space:nowrap;pointer-events:none}
+#next .scr{color:#fff;text-shadow:2px 2px 0 var(--ink)}
+
+.hero{position:relative}
+.hero .en{font-family:var(--script);font-size:clamp(40px,4.8vw,62px);color:var(--pink);margin:8px 0 0 4px;line-height:1;transform:rotate(-4deg);transform-origin:left;display:inline-block}
+.hero .nm{position:relative;display:inline-block}
+.nm-spark{position:absolute;right:-46px;top:-10px;width:40px;height:40px}
+.hi-heart{width:22px;height:22px;vertical-align:-3px;margin-left:6px}
+.tagline{position:absolute;left:max(1.6vw,10px);top:clamp(44px,6vw,82px);margin:0;writing-mode:vertical-rl;font-family:var(--round);font-size:15px;letter-spacing:.5em;color:var(--mute);padding-bottom:16px;border-bottom:0}
+
+.pass .side{position:relative}
+.pass .side .cut{width:auto}
+.pass .side .cut img{width:auto;height:300px;aspect-ratio:auto;object-fit:contain;border:0;border-radius:0;background:none;filter:drop-shadow(4px 4px 0 var(--ink))}
+.pass-star{position:absolute;top:44px;right:22px;width:30px;height:30px;transform:rotate(12deg)}
+
+.next-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 30px;align-items:end}
+.me-next{margin:0 10px -22px 0;position:relative;z-index:0}
+.me-next img{display:block;height:320px;width:auto;filter:drop-shadow(4px 4px 0 var(--ink))}
+.me-next .d1{position:absolute;left:-30px;top:30px;width:36px;height:36px}
+.me-next .d2{position:absolute;right:-14px;top:110px;width:28px;height:28px;transform:rotate(14deg)}
+.route{position:relative;z-index:1}
+
+.scrap .ph{position:relative;transform:rotate(-1.2deg)}
+.scrap .col:nth-child(even) .ph{transform:rotate(1.1deg)}
+.scrap .ph:nth-child(even){transform:rotate(.9deg)}
+.scrap .col:nth-child(even) .ph:nth-child(even){transform:rotate(-1deg)}
+.scrap .ph:nth-child(3n+1)::before{content:"";position:absolute;top:-9px;left:50%;width:74px;height:22px;margin-left:-37px;background:rgba(255,197,61,.78);transform:rotate(-4deg);z-index:2;border-radius:2px;box-shadow:0 1px 0 rgba(34,48,76,.15)}
+.scrap .col:nth-child(even) .ph:nth-child(3n+1)::before{background:rgba(255,143,163,.75);transform:rotate(5deg)}
+.scrap .col:nth-child(3) .ph:nth-child(3n+1)::before{background:rgba(73,191,163,.7)}
+@media(max-width:1100px){.tagline{display:none}}
+@media(max-width:760px){
+  .pass .side .cut img{height:170px}
+  .pass-star{top:30px;right:16px}
+  .next-top{grid-template-columns:minmax(0,1fr)}
+  .me-next{justify-self:end;margin:-6px 8px -20px 0}
+  .me-next img{height:210px}
+  .hero .en{font-size:36px;margin-top:10px}
+  .me-next .d1{left:-22px;top:10px;width:28px;height:28px}
+  .nm-spark{right:-36px;width:30px;height:30px}
+  .part b{font-size:28px}
+}
+@media(prefers-reduced-motion:no-preference){.nm-spark{animation:twinkle 3.2s ease-in-out 1.2s 2}}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.25) rotate(20deg)}}
+/* 去背大貼紙：一般螢幕放在標題旁、左右交錯；很寬的螢幕放在兩側空白 */
+section>.wrap{position:relative}
+.head.has-me{display:grid;align-items:center;gap:10px 32px}
+.head.has-me.R{grid-template-columns:minmax(0,1fr) auto}
+.head.has-me.L{grid-template-columns:auto minmax(0,1fr)}
+.htxt>p{max-width:44em}
+.head .sub{text-wrap:balance}
+.side-me{display:block;width:auto;height:auto;max-height:calc(340px*var(--s,1));max-width:min(44vw,calc(400px*var(--s,1)));filter:drop-shadow(4px 4px 0 var(--ink));transition:transform .25s}
+.head.has-me.L .side-me{order:-1;transform:rotate(-4deg)}
+.head.has-me.R .side-me{transform:rotate(4deg)}
+.head.has-me .side-me:hover{transform:rotate(0) scale(1.04)}
+@media(max-width:760px){
+  .head.has-me.L,.head.has-me.R{grid-template-columns:minmax(0,1fr)}
+  .head.has-me.L .side-me{order:0;justify-self:start;margin-left:4px}
+  .head.has-me.R .side-me{justify-self:end;margin-right:4px}
+  .side-me{max-height:calc(250px*var(--s,1));max-width:80vw}
+}
+@media(min-width:1700px){
+  .head.has-me{display:block}
+  .side-me{position:absolute;top:var(--t,0);max-height:calc(440px*var(--s,1));max-width:calc((100vw - 1120px)/2 + max(5vw,18px) - 40px);z-index:1}
+  .head.has-me.L .side-me{right:calc(100% - max(5vw,18px) + 26px)}
+  .head.has-me.R .side-me{left:calc(100% - max(5vw,18px) + 26px)}
+}
+/* 識別證：木椅貼紙放大 */
+.pass{grid-template-columns:380px minmax(0,1fr);overflow:visible}
+.pass .side{border-radius:24px 0 0 24px;padding:46px 18px 26px}
+.pass .side .cut{display:block;width:100%}
+.pass .side .cut img{width:calc(100% + 24px);max-width:none;height:auto;margin:0 -12px}
+@media(max-width:960px){.pass{grid-template-columns:320px minmax(0,1fr)}}
+@media(max-width:760px){
+  .pass{grid-template-columns:minmax(0,1fr)}
+  .pass .side{border-radius:24px 24px 0 0;flex-direction:column;text-align:center;padding:44px 20px 20px}
+  .pass .side .cut img{width:min(270px,100%);margin:0 auto}
+}
+/* 下一站：德國照片放大 */
+.me-next{margin:0 0 6px}
+.me-next img{height:600px;max-width:46vw;width:auto;object-fit:contain}
+@media(max-width:960px){.me-next img{height:480px}}
+@media(max-width:760px){.me-next{margin:0 4px -70px 0}.me-next img{height:420px;max-width:86vw}}
+/* 產學實作：iENA 展位全身貼紙放大，站在整段右側 */
+@media(min-width:761px) and (max-width:1699px){
+  #industry>.wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:36px}
+  #industry .head.has-me{display:contents}
+  #industry .htxt{grid-column:1;grid-row:1;margin-bottom:clamp(24px,3.5vw,40px)}
+  #industry .side-me{grid-column:2;grid-row:1/3;align-self:start;margin-top:-10px}
+  #industry .ind{grid-column:1;grid-row:2}
+  #industry .wall-h,#industry .wall{grid-column:1/-1}
+}
+@media(min-width:761px) and (max-width:1100px){#industry .ind{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){#industry .side-me{max-height:480px}}
+@media(min-width:1700px){#industry .side-me{max-height:880px}}
 </style>
 </head>
 <body>
@@ -271,6 +376,14 @@ dialog::backdrop{background:rgba(26,35,58,.9)}
   <defs>
     <symbol id="mini" viewBox="0 0 40 40"><rect x="5" y="8" width="30" height="26" rx="11" fill="#ffc53d" stroke="#22304c" stroke-width="3"/><circle cx="15" cy="20" r="2.6" fill="#22304c"/><circle cx="25" cy="20" r="2.6" fill="#22304c"/><ellipse cx="11" cy="26" rx="3" ry="2" fill="#ff8fa3"/><ellipse cx="29" cy="26" rx="3" ry="2" fill="#ff8fa3"/><path d="M17 26q3 3 6 0" fill="none" stroke="#22304c" stroke-width="2.4" stroke-linecap="round"/><path d="M20 8V3" stroke="#22304c" stroke-width="3" stroke-linecap="round"/></symbol>
     <symbol id="medal" viewBox="0 0 16 16"><path d="M4 1h3l1 4 1-4h3l-2.5 6h-3z" fill="#22304c"/><circle cx="8" cy="10.5" r="4.5" fill="#fff" stroke="#22304c" stroke-width="1.6"/></symbol>
+    <symbol id="d-sparkle" viewBox="0 0 40 40"><path d="M20 3.5c1.6 9.6 5.6 14 15.5 16.3-9.9 2.4-13.9 6.7-15.5 16.7-1.7-10-5.7-14.3-15.6-16.7C14.3 17.5 18.3 13.1 20 3.5Z" fill="#ffc53d" stroke="#22304c" stroke-width="2.6" stroke-linejoin="round"/></symbol>
+    <symbol id="d-star" viewBox="0 0 40 40"><path d="M20 4.5l4.6 9.6 10.4 1.3-7.7 7.2 2 10.4L20 27.9l-9.3 5.1 2-10.4L5 15.4l10.4-1.3Z" fill="#ffc53d" stroke="#22304c" stroke-width="2.6" stroke-linejoin="round"/></symbol>
+    <symbol id="d-heart" viewBox="0 0 40 40"><path d="M20 34.5C8.5 26.4 4.6 19.6 6.3 13.2 8 7 15.2 5.8 20 11.6c4.8-5.8 12-4.6 13.7 1.6 1.7 6.4-2.2 13.2-13.7 21.3Z" fill="#ff8fa3" stroke="#22304c" stroke-width="2.6" stroke-linejoin="round"/></symbol>
+    <symbol id="d-medal" viewBox="0 0 40 40"><path d="M12 3.5h6.5l3 10.5-6.5 2.5ZM28 3.5h-6.5l-3 10.5 6.5 2.5Z" fill="#ff8fa3" stroke="#22304c" stroke-width="2.4" stroke-linejoin="round"/><circle cx="20" cy="25" r="11" fill="#ffc53d" stroke="#22304c" stroke-width="2.6"/><path d="M20 19.5l1.8 3.6 4 .5-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.5Z" fill="#fff" stroke="#22304c" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="d-bulb" viewBox="0 0 40 40"><path d="M20 4.5c-7 0-11.5 5-11.5 11 0 4.3 2.4 6.9 4.4 9 1.2 1.3 1.6 2.8 1.6 4.5h11c0-1.7.4-3.2 1.6-4.5 2-2.1 4.4-4.7 4.4-9 0-6-4.5-11-11.5-11Z" fill="#ffc53d" stroke="#22304c" stroke-width="2.6" stroke-linejoin="round"/><path d="M15 33.5h10M16.5 37h7" stroke="#22304c" stroke-width="2.6" stroke-linecap="round"/><path d="M15.5 14.5c.8-2.6 2.6-4 5-4.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="d-gear" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14.2" fill="none" stroke="#22304c" stroke-width="6.5" stroke-dasharray="5.6 5.55"/><circle cx="20" cy="20" r="12.2" fill="#49bfa3" stroke="#22304c" stroke-width="2.6"/><circle cx="20" cy="20" r="4.6" fill="#fff" stroke="#22304c" stroke-width="2.4"/></symbol>
+    <symbol id="d-chat" viewBox="0 0 40 40"><path d="M8.5 6.5h23c2.8 0 4.5 1.7 4.5 4.5v12c0 2.8-1.7 4.5-4.5 4.5H19l-8 7v-7H8.5C5.7 27.5 4 25.8 4 23V11c0-2.8 1.7-4.5 4.5-4.5Z" fill="#ffe4ea" stroke="#22304c" stroke-width="2.6" stroke-linejoin="round"/><path d="M14 18.2c1.6-3.2 6.2-2.3 6 .7.2-3 4.4-3.9 6-.7 1.3 2.7-2.4 5.2-6 7.3-3.6-2.1-7.3-4.6-6-7.3Z" fill="#ff8fa3"/></symbol>
+    <symbol id="d-plane" viewBox="0 0 40 40"><path d="M3.5 18.5 36.5 5l-9 30-8.2-10.3Z" fill="#e6efff" stroke="#22304c" stroke-width="2.6" stroke-linejoin="round"/><path d="m19.3 24.7 17.2-19.7M19.3 24.7l-1.6 9.8 5.2-5.3" fill="none" stroke="#22304c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
   </defs>
 </svg>
 
@@ -279,11 +392,11 @@ dialog::backdrop{background:rgba(26,35,58,.9)}
   <div class="links"><a href="#glance">30 秒速覽</a><a href="#journey">成長歷程</a><a href="#awards">獲獎紀錄</a><a href="#research">研究</a><a href="#industry">產學實作</a><a href="#voice">表達與回饋</a><a href="#next">下一站</a></div>
 </div></nav>
 
-<header class="hero" id="top"><div class="wrap">
+<header class="hero" id="top"><p class="tagline" aria-hidden="true">實作・突破・回饋</p><div class="wrap">
   <div class="intro">
-    <p class="hi">嗨，我是</p>
-    <h1>夏子晴</h1>
-    <div class="en">Tzu-Ching Hsia</div>
+    <p class="hi">嗨，我是<svg class="doo hi-heart" aria-hidden="true"><use href="#d-heart"/></svg></p>
+    <h1><span class="nm">夏子晴<svg class="doo nm-spark" aria-hidden="true"><use href="#d-sparkle"/></svg></span></h1>
+    <div class="en" lang="en">Tzu-Ching Hsia</div>
     <div class="who">國立勤益科技大學　智慧自動化工程系</div>
     <p class="pitch">專注 CNC 銑削參數優化。機台故障就從零重學，研究從實驗室走進工廠，再走上紐倫堡國際發明展的頒獎台。</p>
     <div class="badges">
@@ -326,10 +439,10 @@ dialog::backdrop{background:rgba(26,35,58,.9)}
 
 <main>
 <section id="glance"><div class="wrap">
-  <div class="head"><h2>30 秒速覽</h2></div>
+  <div class="head"><div class="kick" aria-hidden="true"><span class="part">Part.<b>01</b></span><i class="blk-y"></i><svg class="doo"><use href="#d-sparkle"/></svg></div><div class="ttl"><h2>30 秒速覽</h2><span class="scr" aria-hidden="true">at a glance</span></div></div>
   <div class="pass">
     <div class="side">
-      <button class="zm" data-zoom="img/profile.jpg" data-cap="iENA 2026 展位前"><img src="img/profile.jpg" alt="夏子晴在 iENA 2026 展位前" loading="lazy" decoding="async"></button>
+      <span class="cut"><img src="img/st-wood.webp?v=3" alt="夏子晴拿著自己做的木椅" width="784" height="908"></span><svg class="doo pass-star" aria-hidden="true"><use href="#d-heart"/></svg>
       <div><div class="nm">夏子晴</div><div class="dept">國立勤益科技大學<br>智慧自動化工程系</div></div>
     </div>
     <div class="facts">
@@ -348,7 +461,7 @@ dialog::backdrop{background:rgba(26,35,58,.9)}
 </div></section>
 
 <section id="journey" style="padding-top:0"><div class="wrap">
-  <div class="head"><h2>成長歷程</h2><p class="sub">每一次重來，都通往更大的舞台</p></div>
+  <div class="head has-me L"><div class="htxt"><div class="kick" aria-hidden="true"><span class="part">Part.<b>02</b></span><i class="blk-p"></i><svg class="doo"><use href="#d-star"/></svg></div><div class="ttl"><h2>成長歷程</h2><span class="scr" aria-hidden="true">my journey</span></div><p class="sub">每一次重來，都通往更大的舞台</p></div><img class="side-me" src="img/st-farm.webp?v=3" alt="在農場拿著剛摘的空心菜" width="513" height="1008" loading="lazy" decoding="async" style="--t:0px;--s:1"></div>
   <ol class="path">
     <li><span class="d">2024–2026</span><span class="dot"></span><div class="c"><div class="t"><h3>連續四學期全班第一、系排第一</h3><span class="tag t-study">學業</span></div><p>113-1、113-2、114-1、114-2；研究與競賽同時進行，成績沒有落下。</p><a class="go" href="#awards">看獎狀</a></div></li>
     <li><span class="d">2024.12</span><span class="dot"></span><div class="c"><div class="t"><h3>自動化產線二期架設</h3><span class="tag t-work">產學</span></div><p>6 台加工機、3 支機械手臂；從學習者成長為能操作手臂的人。</p><a class="go" href="#industry">看照片</a></div></li>
@@ -366,7 +479,7 @@ dialog::backdrop{background:rgba(26,35,58,.9)}
 </div></section>
 
 <section id="awards" style="padding-top:0"><div class="wrap">
-  <div class="head"><h2>獲獎紀錄</h2><p>點任一張圖可以放大看獎狀與現場照片。</p></div>
+  <div class="head has-me R"><div class="htxt"><div class="kick" aria-hidden="true"><span class="part">Part.<b>03</b></span><i class="blk-y"></i><svg class="doo"><use href="#d-medal"/></svg></div><div class="ttl"><h2>獲獎紀錄</h2><span class="scr" aria-hidden="true">awards</span></div><p>點任一張圖可以放大看獎狀與現場照片。</p></div><img class="side-me" src="img/st-medal.webp?v=3" alt="拿著 TIE 2026 銅牌" width="552" height="1108" loading="lazy" decoding="async" style="--t:-14px;--s:1.25"></div>
   <div class="chips" role="group" aria-label="依層級篩選"><button data-f="all" aria-pressed="true">全部</button><button data-f="int" aria-pressed="false">國際</button><button data-f="nat" aria-pressed="false">全國</button><button data-f="sch" aria-pressed="false">校內與服務</button><button data-f="cert" aria-pressed="false">專利與證照</button></div>
   <div class="aw">
     <article class="card" data-lv="int"><div class="th"><button class="zm" data-zoom="img/cert-iena-gold.jpg" data-cap="iENA 2026 金牌獎狀（Certificate of Honour）"><img src="img/cert-iena-gold.jpg" alt="iENA 2026 金牌獎狀" loading="lazy" decoding="async"></button><button class="zm photo" data-zoom="img/iena-gold-stage.jpg" data-cap="iENA 2026 金牌頒獎"><img src="img/iena-gold-stage.jpg" alt="金牌頒獎照" style="object-position:50% 60%" loading="lazy" decoding="async"></button></div><div class="bd"><span class="lv"><svg aria-hidden="true"><use href="#medal"/></svg>國際金牌</span><h3>iENA 2026 德國紐倫堡國際發明展</h3><div class="meta">Goldmedaille，大學組發明類<br>2026.10.31–11.02　Nuremberg Messe</div><div class="work">銑削轉速參數優化系統<br>Milling Speed Parameter Optimization System</div></div></article>
@@ -386,7 +499,7 @@ dialog::backdrop{background:rgba(26,35,58,.9)}
 </div></section>
 
 <section id="research" style="padding-top:0"><div class="wrap">
-  <div class="head"><h2>研究</h2><p class="sub">讓 CNC 銑削更穩、更準、更省電</p></div>
+  <div class="head has-me L"><div class="htxt"><div class="kick" aria-hidden="true"><span class="part">Part.<b>04</b></span><i class="blk-m"></i><svg class="doo"><use href="#d-bulb"/></svg></div><div class="ttl"><h2>研究</h2><span class="scr" aria-hidden="true">research</span></div><p class="sub">讓 CNC 銑削更穩、更準、更省電</p></div><img class="side-me" src="img/st-explain.webp?v=3" alt="在技專成果展解說作品" width="827" height="808" loading="lazy" decoding="async" style="--t:10px;--s:1"></div>
   <div class="two">
     <div>
       <p style="margin:0">銑削時的轉速與進給，同時決定震動、加工品質與耗電。我的研究用 AI 智慧判斷搭配多目標優化，替加工機找出能同時兼顧三者的切削參數，希望做出一套能幫助台灣加工業的工具。</p>
@@ -428,7 +541,7 @@ dialog::backdrop{background:rgba(26,35,58,.9)}
 </div></section>
 
 <section id="industry" style="padding-top:0"><div class="wrap">
-  <div class="head"><h2>產學實作</h2><p class="sub">技術真的解決了現場問題</p><p>從實驗室到工廠，從學習者到手臂操作者。</p></div>
+  <div class="head has-me R"><div class="htxt"><div class="kick" aria-hidden="true"><span class="part">Part.<b>05</b></span><i class="blk-m"></i><svg class="doo"><use href="#d-gear"/></svg></div><div class="ttl"><h2>產學實作</h2><span class="scr" aria-hidden="true">hands-on</span></div><p class="sub">技術真的解決了現場問題</p><p>從實驗室到工廠，從學習者到手臂操作者。</p></div><img class="side-me" src="img/me-booth.webp?v=3" alt="在 iENA 展位前比讚" width="445" height="1508" loading="lazy" decoding="async" style="--t:-6px;--s:2.4"></div>
   <div class="ind">
     <div class="blk"><span class="when">科研單位</span><h3>PMC 精密機械研究發展中心</h3><p>與科研單位工程師合作，在實機加工現場測試感測訊號與系統穩定度，並把系統開發進工業電腦。</p></div>
     <div class="blk"><span class="when">在地廠商</span><h3>東台：在地廠商系統架設</h3><p>走進工廠協助 5 間公司架設系統，在機台旁即時監控加工振動、確認資料回傳完整，讓研究成果落地。</p></div>
@@ -479,13 +592,13 @@ dialog::backdrop{background:rgba(26,35,58,.9)}
 </div></section>
 
 <section id="voice" style="padding-top:0"><div class="wrap">
-  <div class="head"><h2>表達與回饋</h2><p class="sub">把研究說清楚，也把資源帶回去</p></div>
+  <div class="head has-me L"><div class="htxt"><div class="kick" aria-hidden="true"><span class="part">Part.<b>06</b></span><i class="blk-p"></i><svg class="doo"><use href="#d-chat"/></svg></div><div class="ttl"><h2>表達與回饋</h2><span class="scr" aria-hidden="true">giving back</span></div><p class="sub">把研究說清楚，也把資源帶回去</p></div><img class="side-me" src="img/st-mc.webp?v=3" alt="擔任畢業典禮司儀" width="542" height="908" loading="lazy" decoding="async" style="--t:-4px;--s:1"></div>
   <div class="two">
     <div><h3>在國際展場用英文說明作品</h3><p>在 iENA 展位配合海報與筆電畫面，向不同背景的來訪者說明功能與應用。面對不同聽眾，我練習把研究整理成容易理解的說法；在 TIE、技專成果展與均豪競賽，也持續練習先聽清楚問題、再調整說明方式。</p></div>
     <div><h3>站上台，也走進偏鄉</h3><p>擔任數位學伴時，我看見偏鄉孩子缺少陪伴與教育資源，耐心設計遊戲引起學習興趣。擔任反毒營隊主持人與學校典禮司儀，讓我學會事前熟悉流程、現場保持專注，負責台上與台下的銜接。</p></div>
   </div>
   <div class="wall-h"><h3>iENA 2026 德國紐倫堡</h3><p>全程用英文向各國來賓說明作品</p></div>
-  <div class="wall">
+  <div class="wall scrap">
     <div class="col">
       <figure class="ph"><button class="zm" data-zoom="img/iena-banner.jpg" data-cap="iENA 2026 德國紐倫堡國際發明展：在大會看板前"><img src="img/iena-banner.jpg" alt="在 iENA 大會看板前" width="1050" height="1400" loading="lazy" decoding="async"></button><figcaption>在 iENA 大會看板前</figcaption></figure>
       <figure class="ph"><button class="zm" data-zoom="img/iena-setup-2.jpg" data-cap="iENA 2026：開展前布置展位電腦"><img src="img/iena-setup-2.jpg" alt="開展前布置展位" width="1400" height="1050" loading="lazy" decoding="async"></button><figcaption>開展前布置展位</figcaption></figure>
@@ -506,7 +619,7 @@ dialog::backdrop{background:rgba(26,35,58,.9)}
     </div>
   </div>
   <div class="wall-h"><h3>TIE、技專成果展與均豪競賽</h3><p>先聽清楚問題，再調整說明方式</p></div>
-  <div class="wall">
+  <div class="wall scrap">
     <div class="col">
       <figure class="ph"><button class="zm" data-zoom="img/tie-trophy.jpg" data-cap="TIE 2026 台灣創新技術博覽會頒獎典禮"><img src="img/tie-trophy.jpg" alt="TIE 2026 頒獎典禮" width="1050" height="1400" loading="lazy" decoding="async"></button><figcaption>TIE 2026 頒獎典禮</figcaption></figure>
       <figure class="ph"><button class="zm" data-zoom="img/vocational-explain.jpg" data-cap="技專成果展：現場說明作品"><img src="img/vocational-explain.jpg" alt="技專成果展：現場說明" width="1400" height="1050" loading="lazy" decoding="async"></button><figcaption>技專成果展：現場說明</figcaption></figure>
@@ -527,7 +640,7 @@ dialog::backdrop{background:rgba(26,35,58,.9)}
     </div>
   </div>
   <div class="wall-h"><h3>主持與服務</h3><p>站上台，也走進偏鄉</p></div>
-  <div class="wall">
+  <div class="wall scrap">
     <div class="col">
       <figure class="ph"><button class="zm" data-zoom="img/mc-grad-2.jpg" data-cap="擔任 115 級畢業典禮司儀"><img src="img/mc-grad-2.jpg" alt="115 級畢業典禮司儀" width="1050" height="1400" loading="lazy" decoding="async"></button><figcaption>115 級畢業典禮司儀</figcaption></figure>
       <figure class="ph"><button class="zm" data-zoom="img/mc-press.jpg" data-cap="擔任系上捐贈軟體記者會司儀"><img src="img/mc-press.jpg" alt="系上捐贈軟體記者會司儀" width="1400" height="1050" loading="lazy" decoding="async"></button><figcaption>系上捐贈軟體記者會司儀</figcaption></figure>
@@ -547,7 +660,8 @@ dialog::backdrop{background:rgba(26,35,58,.9)}
 </div></section>
 
 <section id="next"><div class="wrap">
-  <div class="head"><h2>下一站：BCIT</h2><p class="sub">116 年青年百億海外圓夢基金　加國機械工程實作</p><p>我的研究讓單一台加工機更省電；BCIT 的課程讓我把眼光放到整個產品的生命週期。以下對照計畫課程與我已具備的基礎。</p></div>
+  <div class="next-top"><div class="head"><div class="kick" aria-hidden="true"><span class="part">Part.<b>07</b></span><i class="blk-w"></i><svg class="doo"><use href="#d-plane"/></svg></div><div class="ttl"><h2>下一站：BCIT</h2><span class="scr" aria-hidden="true">next stop</span></div><p class="sub">116 年青年百億海外圓夢基金　加國機械工程實作</p><p>我的研究讓單一台加工機更省電；BCIT 的課程讓我把眼光放到整個產品的生命週期。以下對照計畫課程與我已具備的基礎。</p></div>
+  <figure class="me-next"><img src="img/st-travel.webp?v=3" alt="夏子晴在德國羅騰堡古城牆上比耶" width="670" height="908" loading="lazy" decoding="async"><svg class="doo d1" aria-hidden="true"><use href="#d-sparkle"/></svg><svg class="doo d2" aria-hidden="true"><use href="#d-heart"/></svg></figure></div>
   <div class="route">
     <div class="cols" aria-hidden="true"><span>BCIT 課程</span><span>我已具備</span><span>想帶回台灣</span></div>
     <div class="row"><div>鋰離子電池回收專案（7/13–7/16）、氣候拼圖 Climate Fresk（7/23）</div><div><span class="lab">我已具備</span>以「節能切削」為研究主軸，熟悉加工現場的能耗問題</div><div><span class="lab">想帶回台灣</span>把回收與生命週期的觀點，加進加工能耗的評估</div></div>
