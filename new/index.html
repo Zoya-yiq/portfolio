@@ -132,12 +132,14 @@ nav .links a:hover{background:var(--y-soft)}
 .card .th{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;background:var(--sky-soft);padding:12px;border-bottom:2px solid var(--ink)}
 .card[data-lv=int] .th{background:var(--pink-soft)}
 .card[data-lv=nat] .th{background:var(--y-soft)}
+.card[data-lv=cert] .th{background:var(--mint-soft)}
 .card .th img{width:100%;height:180px;object-fit:contain;border-radius:8px}
 .card .th .photo img{object-fit:cover}
 .card .bd{padding:16px 18px 18px}
 .lv{display:inline-flex;align-items:center;gap:6px;font-family:var(--round);font-size:14px;line-height:1.4;padding:2px 11px;border-radius:999px;border:1.5px solid var(--ink);background:var(--sky-soft)}
 .card[data-lv=int] .lv{background:var(--pink)}
 .card[data-lv=nat] .lv{background:var(--y)}
+.card[data-lv=cert] .lv{background:var(--mint)}
 .lv svg{width:14px;height:14px}
 .card h3{margin-top:10px;font-size:19.5px}
 .card .meta{font-size:14.5px;color:var(--mute);margin-top:6px;line-height:1.6}
@@ -168,6 +170,8 @@ nav .links a:hover{background:var(--y-soft)}
 .blk{border:2px solid var(--ink);border-radius:var(--r);padding:18px 20px 20px;background:var(--paper)}
 .blk .when{font-family:var(--round);font-size:14px;display:inline-block;padding:1px 10px;border-radius:999px;background:var(--mint-soft);border:1.5px solid var(--ink);margin-bottom:8px}
 .blk p{color:var(--mute);margin-top:6px;font-size:15.5px}
+.blk.wide{grid-column:1/-1}
+.blk.wide .steps{max-width:640px}
 .steps{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;margin-top:14px}
 .steps div{background:var(--mint-soft);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.5}
 .steps b{display:block;font-family:var(--round);font-weight:400;font-size:22px}
@@ -332,9 +336,11 @@ dialog::backdrop{background:rgba(26,35,58,.9)}
       <div><small>學業</small><p>113-1～114-2 連續四學期全班第一、系排第一；教育部 2026 奮發向上優秀學生獎</p></div>
       <div><small>代表作品</small><p>銑削轉速參數優化系統（通過中華民國發明專利核准審定）；AI 智慧切削節能與品質優化系統</p></div>
       <div><small>專長</small><p>CNC 銑削實驗與參數優化、Siemens／FANUC 控制器操作、機械手臂校點與 CNC 整合</p></div>
+      <div><small>證照</small><p>CNC 銑床乙級（高中自學考取）、TAIROA 自動化工程師、經濟部 AI 應用規劃師、模具丙級</p></div>
+      <div><small>語言</small><p>TOEIC 640 分（CEFR B1）；行前整理機械工程中英術語表，練習用英文介紹研究</p></div>
       <div><small>國際</small><p>iENA 2026 金牌＋INNOPA 特別獎；在展位以英文向各國來賓解說作品</p></div>
       <div><small>研究與獎項</small><p>TSPE 精密工程專題金獎、TIE 2026 銅牌、技專實務專題競賽入圍、CSME 2025 第一作者論文</p></div>
-      <div><small>產學</small><p>PMC 精密機械研究發展中心系統測試、協助東台在地廠商架設；自動化產線二期、三期</p></div>
+      <div><small>產學</small><p>PMC 精密機械研究發展中心系統測試、協助東台在地廠商 5 間公司架設系統、台中精機產學合作；自動化產線二期、三期</p></div>
       <div><small>服務與表達</small><p>數位學伴優秀大學伴、偏鄉國小反毒營隊主持人、新生與畢業典禮司儀</p></div>
       <div><small>正在申請</small><p>116 年青年百億海外圓夢基金　M-9-21 加國機械工程實作（BCIT）</p></div>
     </div>
@@ -361,10 +367,11 @@ dialog::backdrop{background:rgba(26,35,58,.9)}
 
 <section id="awards" style="padding-top:0"><div class="wrap">
   <div class="head"><h2>獲獎紀錄</h2><p>點任一張圖可以放大看獎狀與現場照片。</p></div>
-  <div class="chips" role="group" aria-label="依層級篩選"><button data-f="all" aria-pressed="true">全部</button><button data-f="int" aria-pressed="false">國際</button><button data-f="nat" aria-pressed="false">全國</button><button data-f="sch" aria-pressed="false">校內與服務</button></div>
+  <div class="chips" role="group" aria-label="依層級篩選"><button data-f="all" aria-pressed="true">全部</button><button data-f="int" aria-pressed="false">國際</button><button data-f="nat" aria-pressed="false">全國</button><button data-f="sch" aria-pressed="false">校內與服務</button><button data-f="cert" aria-pressed="false">專利與證照</button></div>
   <div class="aw">
     <article class="card" data-lv="int"><div class="th"><button class="zm" data-zoom="../img/cert-iena-gold.jpg" data-cap="iENA 2026 金牌獎狀（Certificate of Honour）"><img src="../img/cert-iena-gold.jpg" alt="iENA 2026 金牌獎狀" loading="lazy" decoding="async"></button><button class="zm photo" data-zoom="../img/iena-gold-stage.jpg" data-cap="iENA 2026 金牌頒獎"><img src="../img/iena-gold-stage.jpg" alt="金牌頒獎照" style="object-position:50% 60%" loading="lazy" decoding="async"></button></div><div class="bd"><span class="lv"><svg aria-hidden="true"><use href="#medal"/></svg>國際金牌</span><h3>iENA 2026 德國紐倫堡國際發明展</h3><div class="meta">Goldmedaille，大學組發明類<br>2026.10.31–11.02　Nuremberg Messe</div><div class="work">銑削轉速參數優化系統<br>Milling Speed Parameter Optimization System</div></div></article>
     <article class="card" data-lv="int"><div class="th"><button class="zm" data-zoom="../img/cert-innopa.jpg" data-cap="INNOPA 特別獎獎狀"><img src="../img/cert-innopa.jpg" alt="INNOPA 特別獎獎狀" loading="lazy" decoding="async"></button><button class="zm photo" data-zoom="../img/iena-special-stage.jpg" data-cap="iENA 2026 INNOPA 特別獎頒獎"><img src="../img/iena-special-stage.jpg" alt="特別獎頒獎照" style="object-position:50% 60%" loading="lazy" decoding="async"></button></div><div class="bd"><span class="lv"><svg aria-hidden="true"><use href="#medal"/></svg>國際特別獎</span><h3>INNOPA 特別獎</h3><div class="meta">印尼發明與創新推廣協會，於 iENA 2026 頒發<br>2026.11</div><div class="work">銑削轉速參數優化系統</div></div></article>
+    <article class="card" data-lv="cert"><div class="th"><button class="zm" data-zoom="../img/patent-approval.jpg" data-cap="經濟部智慧財產局專利核准審定書（2026.11.20，主文：應予專利；聯絡資訊已遮蔽）"><img src="../img/patent-approval.jpg" alt="專利核准審定書" loading="lazy" decoding="async"></button></div><div class="bd"><span class="lv"><svg aria-hidden="true"><use href="#medal"/></svg>發明專利</span><h3>中華民國發明專利核准審定</h3><div class="meta">經濟部智慧財產局，2026.11.20 審定<br>申請案號 115116782</div><div class="work">銑削轉速參數優化系統（第一發明人）</div></div></article>
     <article class="card" data-lv="nat"><div class="th"><button class="zm" data-zoom="../img/cert-tie.jpg" data-cap="TIE 2026 發明競賽銅牌獎狀"><img src="../img/cert-tie.jpg" alt="TIE 銅牌獎狀" loading="lazy" decoding="async"></button><button class="zm photo" data-zoom="../img/tie-stage.jpg" data-cap="TIE 2026 頒獎典禮"><img src="../img/tie-stage.jpg" alt="TIE 頒獎典禮" loading="lazy" decoding="async"></button></div><div class="bd"><span class="lv">全國銅牌</span><h3>2026 台灣創新技術博覽會發明競賽</h3><div class="meta">Taiwan Innotech Expo，2026.09.19 臺北</div><div class="work">銑削轉速參數優化系統（通過發明專利核准審定）</div></div></article>
     <article class="card" data-lv="nat"><div class="th"><button class="zm" data-zoom="../img/cert-tspe.jpg" data-cap="114 年 TSPE 精密工程專題與論文獎　金獎"><img src="../img/cert-tspe.jpg" alt="TSPE 金獎獎狀" loading="lazy" decoding="async"></button></div><div class="bd"><span class="lv"><svg aria-hidden="true"><use href="#medal"/></svg>全國金獎</span><h3>114 年 TSPE 精密工程專題與論文獎</h3><div class="meta">大專專題組，台灣精密工程學會、東台集團、國立臺灣海洋大學工學院共同舉辦，2025</div><div class="work">基於 AI 智慧判斷與多目標優化的高效節能型切削進給控制系統</div></div></article>
     <article class="card" data-lv="nat"><div class="th"><button class="zm" data-zoom="../img/cert-vocational.jpg" data-cap="教育部 2026 全國技專校院學生實務專題製作競賽暨成果展　入圍證明書"><img src="../img/cert-vocational.jpg" alt="技專實務專題入圍證明" loading="lazy" decoding="async"></button><button class="zm photo" data-zoom="../img/vocational-demo.jpg" data-cap="技專實務專題成果展現場解說"><img src="../img/vocational-demo.jpg" alt="成果展現場解說" loading="lazy" decoding="async"></button></div><div class="bd"><span class="lv">全國入圍</span><h3>教育部 2026 全國技專校院學生實務專題製作競賽暨成果展</h3><div class="meta">機械與動力機械群，2026.05.15</div><div class="work">AI 智慧切削節能與品質優化系統</div></div></article>
@@ -372,8 +379,10 @@ dialog::backdrop{background:rgba(26,35,58,.9)}
     <article class="card" data-lv="sch"><div class="th"><button class="zm" data-zoom="../img/cert-school-rep.jpg" data-cap="2026 國際發明展校代表甄選第一名獎狀"><img src="../img/cert-school-rep.jpg" alt="校代表甄選第一名獎狀" loading="lazy" decoding="async"></button><button class="zm" data-zoom="../img/news-school.jpg" data-cap="學校官網報導：2026 德國紐倫堡第 78 屆國際發明展"><img src="../img/news-school.jpg" alt="學校官網報導截圖" loading="lazy" decoding="async"></button></div><div class="bd"><span class="lv">校內第一名</span><h3>2026 國際發明展校代表甄選</h3><div class="meta">國立勤益科技大學，2026.05.14</div><div class="work">銑削轉速參數優化系統</div></div></article>
     <article class="card" data-lv="sch"><div class="th"><button class="zm" data-zoom="../img/cert-rank-1131.jpg" data-cap="113 學年度第 1 學期　全班第一、系排第一"><img src="../img/cert-rank-1131.jpg" alt="113-1 系排第一獎狀" loading="lazy" decoding="async"></button><button class="zm" data-zoom="../img/cert-rank-1132.jpg" data-cap="113 學年度第 2 學期　全班第一、系排第一"><img src="../img/cert-rank-1132.jpg" alt="113-2 系排第一獎狀" loading="lazy" decoding="async"></button><button class="zm" data-zoom="../img/cert-rank-1141.jpg" data-cap="114 學年度第 1 學期　全班第一、系排第一"><img src="../img/cert-rank-1141.jpg" alt="114-1 系排第一獎狀" loading="lazy" decoding="async"></button></div><div class="bd"><span class="lv">校內學業</span><h3>連續四學期全班第一、系排第一</h3><div class="meta">智慧自動化工程系，113-1～114-2（114-2 獎狀尚未頒發）</div></div></article>
     <article class="card" data-lv="sch"><div class="th"><button class="zm" data-zoom="../img/cert-buddy.jpg" data-cap="數位學伴獎狀：113 年數位學伴計畫大學伴，認真盡責、表現優異"><img src="../img/cert-buddy.jpg" alt="數位學伴獎狀" loading="lazy" decoding="async"></button></div><div class="bd"><span class="lv">服務</span><h3>教育部 113 年數位學伴計畫　優秀大學伴</h3><div class="meta">國立勤益科技大學，2024.12</div></div></article>
+    <article class="card" data-lv="cert"><div class="th"><button class="zm" data-zoom="../img/cert-cnc.jpg" data-cap="技術士證：銑床－CNC 銑床乙級（勞動部，高中自學考取；個人資料已遮蔽）"><img src="../img/cert-cnc.jpg" alt="CNC 銑床乙級技術士證" loading="lazy" decoding="async"></button><button class="zm" data-zoom="../img/cert-tairoa.jpg" data-cap="TAIROA 自動化工程師合格證書 Level 1（2025.01.10；個人資料已遮蔽）"><img src="../img/cert-tairoa.jpg" alt="自動化工程師證書" loading="lazy" decoding="async"></button><button class="zm" data-zoom="../img/cert-ai.jpg" data-cap="經濟部產業人才能力鑑定：AI 應用規劃師初級（2025.07.25；個人資料已遮蔽）"><img src="../img/cert-ai.jpg" alt="AI 應用規劃師證書" loading="lazy" decoding="async"></button></div><div class="bd"><span class="lv">證照</span><h3>專業證照</h3><div class="meta">CNC 銑床乙級技術士（勞動部，高中自學考取）<br>自動化工程師 Level 1（TAIROA，2025.01）<br>AI 應用規劃師初級（經濟部，2025.07）<br>模具丙級技術士</div></div></article>
+    <article class="card" data-lv="cert"><div class="th"><button class="zm" data-zoom="../img/cert-toeic.jpg" data-cap="TOEIC 聽力與閱讀測驗成績單（2026.07.26，總分 640；個人資料已遮蔽）"><img src="../img/cert-toeic.jpg" alt="TOEIC 成績單" loading="lazy" decoding="async"></button></div><div class="bd"><span class="lv">語言</span><h3>TOEIC 聽力與閱讀 640 分</h3><div class="meta">2026.07.26 測驗，聽力 370、閱讀 270<br>ETS 對照 CEFR B1</div></div></article>
   </div>
-  <p class="note">發明競賽與專題獎項皆為團隊作品，指導教授為彭達仁老師、蘇怡甄老師。</p>
+  <p class="note">發明競賽與專題獎項皆為團隊作品，指導教授為彭達仁老師、蘇怡甄老師。證件上的身分證字號、生日等個人資料已遮蔽。</p>
 </div></section>
 
 <section id="research" style="padding-top:0"><div class="wrap">
@@ -385,6 +394,7 @@ dialog::backdrop{background:rgba(26,35,58,.9)}
       <ul class="out">
         <li><b>論文</b><span>〈CNC 銑削加工震動抑制之最佳參數搜尋〉，CSME 2025 中國機械工程學會第 42 屆全國學術研討會，論文編號 E19-004，第一作者</span></li>
         <li><b>專利</b><span>銑削轉速參數優化系統，中華民國發明專利核准審定（申請案號 115116782，2026.11.20），第一發明人</span></li>
+        <li><b>雜誌</b><span>〈數位雙生加工模擬架構之研究：進給率調控對表面粗糙度與切削力的影響〉，2025 年投稿工業雜誌，共同作者</span></li>
         <li><b>專題</b><span>高效節能型切削進給控制系統（TSPE 金獎）；AI 智慧切削節能與品質優化系統（技專競賽入圍）</span></li>
         <li><b>進行中</b><span>國際期刊論文撰寫中，預計年底投稿，明年參加國際研討會</span></li>
       </ul>
@@ -412,6 +422,7 @@ dialog::backdrop{background:rgba(26,35,58,.9)}
     <figure class="ph"><button class="zm" data-zoom="../img/csme-talk.jpg" data-cap="CSME 2025 研討會口頭發表"><img src="../img/csme-talk.jpg" alt="CSME 2025 台上發表" loading="lazy" decoding="async"></button><figcaption>CSME 2025 口頭發表</figcaption></figure>
     <figure class="ph"><button class="zm" data-zoom="../img/csme-poster.jpg" data-cap="CSME 2025 中國機械工程學會全國學術研討會會場"><img src="../img/csme-poster.jpg" alt="CSME 2025 會場背板前合影" style="object-position:50% 30%" loading="lazy" decoding="async"></button><figcaption>CSME 2025 研討會會場</figcaption></figure>
     <figure class="ph"><button class="zm" data-zoom="../img/cert-csme.jpg" data-cap="CSME 2025 出席證明：論文編號 E19-004"><img src="../img/cert-csme.jpg" alt="CSME 出席證明" style="object-fit:contain;background:#fff" loading="lazy" decoding="async"></button><figcaption>CSME 2025 出席證明</figcaption></figure>
+    <figure class="ph"><button class="zm" data-zoom="../img/magazine-2025.jpg" data-cap="2025 年投稿工業雜誌：〈數位雙生加工模擬架構之研究：進給率調控對表面粗糙度與切削力的影響〉"><img src="../img/magazine-2025.jpg" alt="工業雜誌文章首頁" style="object-fit:contain;background:#fff" loading="lazy" decoding="async"></button><figcaption>2025 工業雜誌投稿</figcaption></figure>
     <figure class="ph"><button class="zm" data-zoom="../img/cnc-fvs.jpg" data-cap="實驗用 CNC 加工機"><img src="../img/cnc-fvs.jpg" alt="CNC 加工機" loading="lazy" decoding="async"></button><figcaption>實驗用 CNC 加工機</figcaption></figure>
   </div>
 </div></section>
@@ -419,10 +430,11 @@ dialog::backdrop{background:rgba(26,35,58,.9)}
 <section id="industry" style="padding-top:0"><div class="wrap">
   <div class="head"><h2>產學實作</h2><p class="sub">技術真的解決了現場問題</p><p>從實驗室到工廠，從學習者到手臂操作者。</p></div>
   <div class="ind">
-    <div class="blk"><span class="when">科研單位</span><h3>PMC 精密機械研究發展中心</h3><p>與科研單位工程師合作，在現場進行系統實作與測試。</p></div>
-    <div class="blk"><span class="when">在地廠商</span><h3>東台：在地廠商系統架設</h3><p>走進工廠協助架設系統，在旁觀察加工過程，確認資料擷取正確，讓研究成果落地。</p></div>
+    <div class="blk"><span class="when">科研單位</span><h3>PMC 精密機械研究發展中心</h3><p>與科研單位工程師合作，在實機加工現場測試感測訊號與系統穩定度，並把系統開發進工業電腦。</p></div>
+    <div class="blk"><span class="when">在地廠商</span><h3>東台：在地廠商系統架設</h3><p>走進工廠協助 5 間公司架設系統，在機台旁即時監控加工振動、確認資料回傳完整，讓研究成果落地。</p></div>
+    <div class="blk"><span class="when">產學合作</span><h3>台中精機產學合作</h3><p>參與半導體尾氣工件加工軟體開發，把實驗室的程式碼變成工廠現場用得上的工具。</p></div>
     <div class="blk"><span class="when">2025.07</span><h3>FANUC 機械手臂課程</h3><p>到 FANUC 學習手臂操作，與來台交流的日本同學一起上課；回到實驗室反覆練習。</p></div>
-    <div class="blk"><span class="when">2024.12–2025.08</span><h3>協助廠商擴大架設自動化產線</h3><p>與學長姐合作完成手臂校點，把動作整合進 CNC 銑床。</p>
+    <div class="blk wide"><span class="when">2024.12–2025.08</span><h3>協助廠商擴大架設自動化產線</h3><p>與學長姐合作完成手臂校點，把動作整合進 CNC 銑床。</p>
       <div class="steps"><div><b>二期</b>2024.12，6 台加工機＋3 支機械手臂</div><span class="ar" aria-hidden="true">→</span><div><b>三期</b>2025.08，3 天施工，手臂校點與 CNC 整合</div></div></div>
   </div>
 
