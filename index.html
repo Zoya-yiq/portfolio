@@ -368,6 +368,34 @@ section>.wrap{position:relative}
 @media(min-width:761px) and (max-width:1100px){#industry .ind{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){#industry .side-me{max-height:480px}}
 @media(min-width:1700px){#industry .side-me{max-height:880px}}
+
+/* ===== ZOZO v2：可愛互動裝置 ===== */
+.theme-btn{font:15px/1 var(--round);min-height:40px;padding:0 14px;border:2px solid var(--ink);border-radius:999px;background:var(--y-soft);color:var(--ink);cursor:pointer}
+.theme-btn:hover{background:var(--y)}
+body.dark{--paper:#1c2742;--grid:#263657;--ink:#eef2ff;--mute:#a9b6d1;--line:#35456b;--y-soft:#3a2f10;--pink-soft:#3d2230;--mint-soft:#173d33;--sky-soft:#22365e}
+body.dark img,body.dark video{filter:brightness(.92)}
+body.dark .card,body.dark .blk,body.dark .pass{background:#22304e}
+.bot-bubble{position:absolute;right:0;top:-8px;transform:translateY(-100%) rotate(-2deg);background:#fff;border:2px solid var(--ink);border-radius:16px 16px 4px 16px;padding:10px 14px;font:16px/1.4 var(--round);color:var(--ink);box-shadow:4px 4px 0 var(--ink);max-width:240px;z-index:5}
+body.dark .bot-bubble{background:#22304e;color:#eef2ff}
+.stage{position:relative}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.journey-progress{display:flex;align-items:center;gap:12px;margin:6px 0 18px;font:15px var(--round);color:var(--mute)}
+.jp-bar{flex:1;height:12px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);overflow:hidden}
+.jp-bar i{display:block;height:100%;width:0%;background:repeating-linear-gradient(-45deg,var(--y) 0 10px,#ffe27a 10px 20px);transition:width .5s ease}
+.path li{transition:transform .3s ease}
+.path li.lit .dot{background:var(--y);box-shadow:0 0 0 4px var(--y-soft)}
+.path li.lit .c{border-color:var(--ink);box-shadow:4px 4px 0 var(--y-soft)}
+.collect-box{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 16px;padding:12px 16px;border:2px solid var(--ink);border-radius:var(--r);background:var(--y-soft);font:16px var(--round)}
+.collect-box .bar{flex:1;min-width:160px;height:12px;border:2px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden}
+.collect-box .bar i{display:block;height:100%;width:0%;background:var(--pink);transition:width .4s ease}
+.collect-box button{font:15px var(--round);border:2px solid var(--ink);border-radius:999px;background:#fff;padding:8px 14px;cursor:pointer}
+.card{position:relative}
+.card.collected{outline:3px solid var(--y);outline-offset:-3px}
+.card.collected::after{content:"已收藏 ★";position:absolute;top:10px;right:10px;background:var(--y);border:2px solid var(--ink);border-radius:999px;padding:4px 10px;font:14px var(--round);z-index:2}
+.collect-btn{margin-top:10px;font:15px var(--round);border:2px solid var(--ink);border-radius:999px;background:var(--pink-soft);padding:8px 14px;cursor:pointer}
+.collect-btn:hover{background:var(--pink);color:#fff}
+
 </style>
 </head>
 <body>
@@ -389,7 +417,7 @@ section>.wrap{position:relative}
 
 <nav aria-label="頁內導覽"><div class="wrap">
   <a class="me" href="#top"><svg aria-hidden="true"><use href="#mini"/></svg>夏子晴</a>
-  <div class="links"><a href="#glance">30 秒速覽</a><a href="#journey">成長歷程</a><a href="#awards">獲獎紀錄</a><a href="#research">研究</a><a href="#industry">產學實作</a><a href="#voice">表達與回饋</a><a href="#next">下一站</a></div>
+  <div class="links"><button class="theme-btn" id="themeToggle" type="button">🌙 夜間模式</button><a href="#glance">30 秒速覽</a><a href="#journey">成長歷程</a><a href="#awards">獲獎紀錄</a><a href="#research">研究</a><a href="#industry">產學實作</a><a href="#voice">表達與回饋</a><a href="#next">下一站</a></div>
 </div></nav>
 
 <header class="hero" id="top"><p class="tagline" aria-hidden="true">實作・突破・回饋</p><div class="wrap">
@@ -433,7 +461,7 @@ section>.wrap{position:relative}
           </g>
         </g>
       </svg>
-    </button>
+    </button><div class="bot-bubble" id="botBubble">嗨！我是小手臂 👋 點我一下，我會跟你說悄悄話</div>
   </div>
 </div></header>
 
@@ -462,6 +490,7 @@ section>.wrap{position:relative}
 
 <section id="journey" style="padding-top:0"><div class="wrap">
   <div class="head has-me L"><div class="htxt"><div class="kick" aria-hidden="true"><span class="part">Part.<b>02</b></span><i class="blk-p"></i><svg class="doo"><use href="#d-star"/></svg></div><div class="ttl"><h2>成長歷程</h2><span class="scr" aria-hidden="true">my journey</span></div><p class="sub">每一次重來，都通往更大的舞台</p></div><img class="side-me" src="img/st-farm.webp?v=3" alt="在農場拿著剛摘的空心菜" width="513" height="1008" loading="lazy" decoding="async" style="--t:0px;--s:1"></div>
+  <div class="journey-progress"><span id="journeyCount">0 / 12 已點亮</span><div class="jp-bar"><i id="jpFill"></i></div><span>滑到哪，亮到哪 ✨</span></div>
   <ol class="path">
     <li><span class="d">2024–2026</span><span class="dot"></span><div class="c"><div class="t"><h3>連續四學期全班第一、系排第一</h3><span class="tag t-study">學業</span></div><p>113-1、113-2、114-1、114-2；研究與競賽同時進行，成績沒有落下。</p><a class="go" href="#awards">看獎狀</a></div></li>
     <li><span class="d">2024.12</span><span class="dot"></span><div class="c"><div class="t"><h3>自動化產線二期架設</h3><span class="tag t-work">產學</span></div><p>6 台加工機、3 支機械手臂；從學習者成長為能操作手臂的人。</p><a class="go" href="#industry">看照片</a></div></li>
@@ -481,6 +510,7 @@ section>.wrap{position:relative}
 <section id="awards" style="padding-top:0"><div class="wrap">
   <div class="head has-me R"><div class="htxt"><div class="kick" aria-hidden="true"><span class="part">Part.<b>03</b></span><i class="blk-y"></i><svg class="doo"><use href="#d-medal"/></svg></div><div class="ttl"><h2>獲獎紀錄</h2><span class="scr" aria-hidden="true">awards</span></div><p>點任一張圖可以放大看獎狀與現場照片。</p></div><img class="side-me" src="img/st-medal.webp?v=3" alt="拿著 TIE 2026 銅牌" width="552" height="1108" loading="lazy" decoding="async" style="--t:-14px;--s:1.25"></div>
   <div class="chips" role="group" aria-label="依層級篩選"><button data-f="all" aria-pressed="true">全部</button><button data-f="int" aria-pressed="false">國際</button><button data-f="nat" aria-pressed="false">全國</button><button data-f="sch" aria-pressed="false">校內與服務</button><button data-f="cert" aria-pressed="false">專利與證照</button></div>
+  <div class="collect-box"><span>🏅 獎牌收集 <b id="collectCount">0 / 12</b></span><div class="bar"><i id="collectFill"></i></div><span>點卡片下面的「收藏」就能集滿！</span><button id="collectReset" type="button">重新收集</button></div>
   <div class="aw">
     <article class="card" data-lv="int"><div class="th"><button class="zm" data-zoom="img/cert-iena-gold.jpg" data-cap="iENA 2026 金牌獎狀（Certificate of Honour）"><img src="img/cert-iena-gold.jpg" alt="iENA 2026 金牌獎狀" loading="lazy" decoding="async"></button><button class="zm photo" data-zoom="img/iena-gold-stage.jpg" data-cap="iENA 2026 金牌頒獎"><img src="img/iena-gold-stage.jpg" alt="金牌頒獎照" style="object-position:50% 60%" loading="lazy" decoding="async"></button></div><div class="bd"><span class="lv"><svg aria-hidden="true"><use href="#medal"/></svg>國際金牌</span><h3>iENA 2026 德國紐倫堡國際發明展</h3><div class="meta">Goldmedaille，大學組發明類<br>2026.10.31–11.02　Nuremberg Messe</div><div class="work">銑削轉速參數優化系統<br>Milling Speed Parameter Optimization System</div></div></article>
     <article class="card" data-lv="int"><div class="th"><button class="zm" data-zoom="img/cert-innopa.jpg" data-cap="INNOPA 特別獎獎狀"><img src="img/cert-innopa.jpg" alt="INNOPA 特別獎獎狀" loading="lazy" decoding="async"></button><button class="zm photo" data-zoom="img/iena-special-stage.jpg" data-cap="iENA 2026 INNOPA 特別獎頒獎"><img src="img/iena-special-stage.jpg" alt="特別獎頒獎照" style="object-position:50% 60%" loading="lazy" decoding="async"></button></div><div class="bd"><span class="lv"><svg aria-hidden="true"><use href="#medal"/></svg>國際特別獎</span><h3>INNOPA 特別獎</h3><div class="meta">印尼發明與創新推廣協會，於 iENA 2026 頒發<br>2026.11</div><div class="work">銑削轉速參數優化系統</div></div></article>
@@ -531,6 +561,7 @@ section>.wrap{position:relative}
       <figcaption>AI 智慧判斷＋多目標優化，同時兼顧三個目標</figcaption>
     </figure>
   </div>
+
   <div class="shots">
     <figure class="ph"><button class="zm" data-zoom="img/csme-talk.jpg" data-cap="CSME 2025 研討會口頭發表"><img src="img/csme-talk.jpg" alt="CSME 2025 台上發表" loading="lazy" decoding="async"></button><figcaption>CSME 2025 口頭發表</figcaption></figure>
     <figure class="ph"><button class="zm" data-zoom="img/csme-poster.jpg" data-cap="CSME 2025 中國機械工程學會全國學術研討會會場"><img src="img/csme-poster.jpg" alt="CSME 2025 會場背板前合影" style="object-position:50% 30%" loading="lazy" decoding="async"></button><figcaption>CSME 2025 研討會會場</figcaption></figure>
@@ -745,5 +776,80 @@ section>.wrap{position:relative}
   });
 }
 </script>
+
+<script>
+(function(){
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 夜間模式
+  const tt = document.getElementById('themeToggle');
+  if (localStorage.getItem('zoya-theme') === 'dark') { document.body.classList.add('dark'); tt.textContent = '☀️ 日間模式'; }
+  tt.addEventListener('click', () => {
+    const dark = document.body.classList.toggle('dark');
+    tt.textContent = dark ? '☀️ 日間模式' : '🌙 夜間模式';
+    localStorage.setItem('zoya-theme', dark ? 'dark' : 'light');
+  });
+  // 小手臂說話 + 眼睛跟滑鼠
+  const bot = document.getElementById('bot'), bubble = document.getElementById('botBubble');
+  const lines = ['嗨！我是小手臂 👋 我是 FANUC 黃，最喜歡幫子晴夾工件！','偷偷告訴你：子晴為了這個網站，重做了好幾次實驗數據喔','iENA 金牌那天，全場都在看我們的銑削系統 ✨','轉速太快會抖、太慢會拖，剛剛好最難 — 跟人生一樣','我的研究就是在找那個剛剛好的轉速，振動小、又切得快','下一站是加拿大 BCIT！幫她加油好不好？🇨🇦'];
+  let li = 0;
+  bot.addEventListener('click', () => { li = (li + 1) % lines.length; bubble.textContent = lines[li]; });
+  const eyes = bot.querySelectorAll('.lids circle');
+  document.addEventListener('mousemove', e => {
+    if (calm || !eyes.length) return;
+    const r = bot.getBoundingClientRect();
+    const dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width/2)) / 300));
+    const dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height/2)) / 300));
+    eyes.forEach(c => c.setAttribute('transform', `translate(${dx*4} ${dy*3})`));
+  });
+  // 滑入淡入
+  if ('IntersectionObserver' in window && !calm) {
+    document.querySelectorAll('section, .card, .blk').forEach(el => el.classList.add('reveal'));
+    const ro = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); ro.unobserve(en.target); } }), {threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+  }
+  // 成長歷程點亮
+  const items = [...document.querySelectorAll('.path li')];
+  const jc = document.getElementById('journeyCount'), jf = document.getElementById('jpFill');
+  const lit = new Set();
+  const jo = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add('lit'); lit.add(en.target);
+    jc.textContent = `${lit.size} / ${items.length} 已點亮`;
+    jf.style.width = (lit.size / items.length * 100) + '%';
+    jo.unobserve(en.target);
+  }), {threshold:.5});
+  items.forEach(el => jo.observe(el));
+  // 獎牌收集
+  const cards = [...document.querySelectorAll('.card')];
+  const cc = document.getElementById('collectCount'), cf = document.getElementById('collectFill');
+  let saved = new Set(JSON.parse(localStorage.getItem('zoya-medals') || '[]'));
+  const updateCollect = () => {
+    cc.textContent = `${saved.size} / ${cards.length}`;
+    cf.style.width = (saved.size / cards.length * 100) + '%';
+    localStorage.setItem('zoya-medals', JSON.stringify([...saved]));
+    if (saved.size === cards.length && cards.length) cc.textContent += ' 🎉 全收集！';
+  };
+  cards.forEach((c, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'collect-btn';
+    b.textContent = saved.has(i) ? '★ 已收藏' : '☆ 收藏這張';
+    if (saved.has(i)) c.classList.add('collected');
+    b.addEventListener('click', ev => {
+      ev.stopPropagation();
+      if (saved.has(i)) { saved.delete(i); c.classList.remove('collected'); b.textContent = '☆ 收藏這張'; }
+      else { saved.add(i); c.classList.add('collected'); b.textContent = '★ 已收藏'; }
+      updateCollect();
+    });
+    c.querySelector('.bd').appendChild(b);
+  });
+  document.getElementById('collectReset').addEventListener('click', () => {
+    saved.clear(); cards.forEach(c => c.classList.remove('collected'));
+    document.querySelectorAll('.collect-btn').forEach(b => b.textContent = '☆ 收藏這張');
+    updateCollect();
+  });
+  updateCollect();
+})();
+</script>
+
 </body>
 </html>
